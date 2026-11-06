@@ -17,44 +17,29 @@
 ## KEYWORDS('displacement')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl",
-                "answerHints.pl",
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$time = random(2, 3, 0.1);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$A1 = (300000) * ($time) / 2;
 
-$time = random(2,3,0.1);
+BEGIN_PGML
 
-$A1 = (300000)*($time)/2;
+Conversations with astronauts on the lunar surface were characterized by a kind of echo in which the earthbound person's voice was so loud in the astronaut's space helmet that it was picked up by the astronaut's microphone and transmitted back to Earth. It is reasonable to assume that the echo time equals the time necessary for the radio wave to travel from the Earth to the Moon and back (that is, neglecting any time delays in the electronic equipment). Calculate the distance from Earth to the Moon given that the echo time was [`[$time] \, \textrm{s}`] and that radio waves travel at the speed of light, which is [`3.00 \times 10^{8} \, \textrm{m/s}`].
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-Conversations with astronauts on the lunar surface were characterized by a kind of echo in which the earthbound person's voice was so loud in the astronaut's space helmet that it was picked up by the astronaut's microphone and transmitted back to Earth. It is reasonable to assume that the echo time equals the time necessary for the radio wave to travel from the Earth to the Moon and back (that is, neglecting any time delays in the electronic equipment). Calculate the distance from Earth to the Moon given that the echo time was \($time \, \textrm{s}\) and that radio waves travel at the speed of light, which is \(3.00 \times 10^{8} \, \textrm{m/s}\).
+[_]{$A1} [`\textrm{km}`] 
 
-$PAR
+END_PGML
 
-\{ans_rule(40)\} \(\textrm{km}\) 
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Notice that the echo time represents how long it takes for the signal to get from Earth to the moon and back, ie. the time it takes for the signal to travel twice the distance from the Earth to the moon.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+First, the total time between the earth and moon is [`t_1=[$time]/2 = [$time/2]\;\textrm{s}`].
+The distance then is 
+[```d = c \cdot t_1 = (3.00 \times 10^8\text{ m/s}) \times 1.35\text{ s} = 4.05 \times 10^8\text{ m}```]
+Converting this to km results in [`[$A1]\;\textrm{km}`]
+END_PGML_SOLUTION
 
-ENDDOCUMENT()
+ENDDOCUMENT();

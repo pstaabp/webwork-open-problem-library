@@ -17,45 +17,33 @@
 ## KEYWORDS('acceleration', 'displacement', 'velocity')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl",
-                "answerHints.pl"
-    
-);
-
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
-
-$speed1 = random(6,9,0.01);
-$speed2 = random(35,45,0.01);
-$time = random(3,4,0.01);
-
-$A1 = (0.5)*($speed1+$speed2)*($time)*(0.01);
-
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-In a slap shot, a hockey player accelerates the puck from a velocity of \($speed1 \, \(\textrm{m/s}\) to \($speed2 \, \(\textrm{m/s}\) in the same direction. If this shot takes \($time \times 10^{-2} \, \(\textrm{s}\), calculate the distance over which the puck accelerates.
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
 
-$PAR
+$speed1 = random(6,  9,  0.01);
+$speed2 = random(35, 45, 0.01);
+$time   = random(3,  4,  0.01);
 
-\{ans_rule(40)\} \(\textrm{m}\)
+$A1 = Compute(0.5 * ($speed1 + $speed2) * $time * 0.01);
 
-$PAR
-END_TEXT
+BEGIN_PGML
+In a slap shot, a hockey player accelerates the puck from a velocity of [`[$speed1] \, \textrm{m/s}`] to [`[$speed2] \, \textrm{m/s}`] in the same direction. If this shot takes [`[$time] \times 10^{-2} \, \textrm{s}`], calculate the distance over which the puck accelerates.
 
-ANS(num_cmp("$A1"));
-BEGIN_HINT
+    [_]{$A1} [`\textrm{m}`]
+
+END_PGML
+
+BEGIN_PGML_HINT
 Remember that acceleration is the change in velocity over time.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+Recall that if an object accelerations constantly from [`v_0`] to [`v_1`] in [`t`], then we can use the kinematic equation of 
+[```
+d = \left( \frac{v_i + v_f}{2} \right) t = 
+\frac{[$time] \times 10^{-2}}{2}\left([$speed1]\;\textrm{m/s} + [$speed2]\;\textrm{m/s}\right)
+= [$A1] \;\textrm{m}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

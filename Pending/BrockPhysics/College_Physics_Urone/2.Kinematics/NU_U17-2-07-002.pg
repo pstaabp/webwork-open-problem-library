@@ -17,51 +17,42 @@
 ## KEYWORDS('acceleration', 'velocity', 'distance', 'uniform', 'editor')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl",
-                "answerHints.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$d = 70;
+$t  = random(0.3, 2,  0.01);
+$v  = random(10,  17, 0.1);
+$A1 = Compute(-$v*$t -9.8*$t**2/2);
+$A2 = Compute(-$v -9.8*$t);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+BEGIN_PGML
 
-$t = random(0.3,2,0.01);
-$v = random(10,17,0.1);
-$A1 = (-$v)*($t)+(0.5)*(-9.8)*(($t)**(2));
-$A2 = (-$v)+(-9.8)*($t);
+Calculate the displacement and velocity at time [`[$t] \, \textrm{s}`] for a rock thrown straight down with an initial speed of [`[$v] \, \textrm{m/s}`] from the Verrazano Narrows Bridge in New York City. The roadway of this bridge is [`70.0 \, \textrm{m}`] above the water. Take upwards to be the positive direction.
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-Calculate the displacement and velocity at time \($t \, \(\textrm{s}\) for a rock thrown straight down with an initial speed of \($v \, \(\textrm{m/s}\) from the Verrazano Narrows Bridge in New York City. The roadway of this bridge is \(70.0 \, \(\textrm{m}\) above the water. Take upwards to be the positive direction.
+a) Displacement = [_]{$A1} [`\textrm{m}`]
 
-$PAR
+b) Velocity = [_]{$A2} [`\textrm{m/s}`]
+END_PGML
 
-Displacement = \{ans_rule(40)\} \(\textrm{m}\)
-
-$PAR
-
-Velocity = \{ans_rule(40)\} \(\textrm{m/s}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-ANS(num_cmp("$A2"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Notice that the rock is moving downward. In this problem's frame of reference, downward is indicated by a negative.
-$PAR
+
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+a) We take the upward as positive and use [`y = y_0 + v_0 t + \frac{1}{2}at^2`] with [`y_0=70.0\;\textrm{m}`], 
+[`v_0 = -[$v]\;\textrm{m/s}`] because the rock is thrown *downward*.
 
-ENDDOCUMENT()
+    [```
+    y = [$d]\;\textrm{m} -[$v]\;\textrm{m/s}([$t]\;\textrm{s}) - \frac{1}{2}(9.8\;\textrm{m/s}^2)([$t]\;\textrm{s})^2 = [$A1]\;\textrm{m}
+    ```]
+
+b) For this 
+[```
+v = v_0 + at = -[$v]\;\textrm{m/s} - (9.8\;\textrm{m/s}^2)([$t]\;\textrm{s})
+=[$A2]\;\textrm{m/s}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

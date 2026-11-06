@@ -17,60 +17,46 @@
 ## KEYWORDS('velocity', 'displacement', 'acceleration')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl",
-                "answerHints.pl"
-    
-);
-
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
-
-$speed = random(8,10,0.01);
-$rate = random(1.5,2.5,0.01);
-$time = random(4,6,0.01);
-
-$A1 = ($speed)*($time)+(1/2)*(-$rate)*($time)**(2);
-$A2 = ($speed)-($rate)*($time);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-At the end of a race, a runner decelerates from a velocity of \($speed \, \(\textrm{m/s}\) at a rate of \($rate\textrm{m/s}^2\).
-$PAR
+$speed = random(8,   10,  0.01);
+$rate  = random(1.5, 2.5, 0.01);
+$time  = random(4,   6,   0.01);
 
-a) How far does she travel in the next \($time \, \(\textrm{s}\)?
-$PAR
+$A1 = Compute($speed * $time - $rate*$time**2/2);
+$A2 = Compute($speed - $rate * $time);
 
-\{ans_rule(40)\} \(\textrm{m}\) 
+BEGIN_PGML
+At the end of a race, a runner decelerates from a velocity of [`[$speed] \, \textrm{m/s}`] at a rate of [`[$rate]\textrm{m/s}^2`].
 
-$PAR
-END_TEXT
+a) How far does she travel in the next [`[$time] \, \textrm{s}`]?
 
-ANS(num_cmp("$A1"));
+    [_]{$A1} [`\textrm{m}`]
 
-BEGIN_TEXT
-b) What is her final velocity? 
+b) What is her final velocity?
 
-$PAR
+    [_]{$A2} [`\textrm{m/s}`]
 
-\{ans_rule(40)\} \(\textrm{m/s}\) 
+END_PGML
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A2"));
-BEGIN_HINT
+BEGIN_PGML_HINT
 Notice that she is decelerating at the end of the race, so she is slowing down, not speeding up.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+a) Use [``x = x_0 + vt + \frac{1}{2}at^2``] and since she is decelerating, use [`a = -[$rate]\;\textrm{m/s}^2`].
+
+    [```
+    x = \left([$speed]\;\textrm{m/s}\right)\left([$time]\;\textrm{s}\right) +
+    \frac{1}{2} \left(-[$rate]\;\textrm{m/s}^2\right)\left([$time]\;\textrm{s}\right)^2
+    = [$A1]\;\textrm{m}
+    ```]
+
+b) The final velocity uses
+    [```
+    v_f = v_0 + at = [$speed]\;\textrm{m/s} - \left([$rate]\;\textrm{m/s}^2\right)
+    \left([$time]\;\textrm{s}\right) = [$A2]\;\textrm{m/s}
+    ```]
+END_PGML_SOLUTION
+ENDDOCUMENT();

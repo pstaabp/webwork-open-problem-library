@@ -13,45 +13,23 @@
 ## KEYWORDS('angle', 'displacement', 'distance', 'motion', 'speed', 'uniform')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                       "MathObjects.pl",
-	               "PGauxiliaryFunctions.pl",
-	               "PGchoicemacros.pl",
-	               "PGanswermacros.pl",
-                       "PG_CAPAmacros.pl",
-    	               "BrockPhysicsMacros.pl",
-                       "answerHints.pl"
-);
-
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
 $A = 26.6;
 
+BEGIN_PGML
+Suppose you wish to shoot supplies straight up to astronauts in an orbit [`36,000 \,\textrm{km}`] above the surface of the Earth. At what velocity must the supplies be launched supposing that [`g=9.80`] is valid for the whole flight.
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-Suppose you wish to shoot supplies straight up to astronauts in an orbit \(36,000 \, \(\textrm{km}\) above the surface of the Earth. At what velocity must the supplies be launched supposing that \(g=9.80\) is valid for the whole flight.
-$PAR
+[_]{$z} [`\textrm{km/s}`]
 
-
-\{ans_rule(40)\} \(\textrm{km/s}\)
-$PAR
 Is this reasonable?
 
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A"));
+#ANS(num_cmp("$A"));
 
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Sara, please add a hint. I can't think of one.
-END_HINT
-
-Context()->normalStrings;
+END_PGML_HINT
 
 ENDDOCUMENT()

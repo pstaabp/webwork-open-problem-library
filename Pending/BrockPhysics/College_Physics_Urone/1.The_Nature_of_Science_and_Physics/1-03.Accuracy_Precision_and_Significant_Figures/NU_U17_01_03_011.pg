@@ -16,44 +16,35 @@
 ## Problem('011')
 ## KEYWORDS('units', 'uncertainty')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$beats       = random(35, 45, 1);
+$uncertainty = random(1,  2,  1);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$margin = Compute(($uncertainty / $beats) * 100 + (0.5 / 30) * 100);
 
-$beats = random(35,45,1);
-$uncertainty = random(1,2,1);
+$E = Compute($beats * 2);
+$F = Compute(($margin / 100) * $E);
 
-$margin = ($uncertainty/$beats)*100+(0.5/30)*100;
+BEGIN_PGML
 
-$E = $beats*2;
-$F = ($margin/100)*$E;
+A person measures his or her heart rate by counting the number of beats in [`30\, \textrm{s}`]. If [`[$beats] \pm [$uncertainty] \, \textrm{beats}`] are counted in [`30 \pm 0.5 \, \textrm{s}`], what is the heart rate and its uncertainty in beats per minute?
 
-BEGIN_TEXT 
-$PAR
-A person measures his or her heart rate by counting the number of beats in \(30\, \textrm{s}\). If \($beats \pm $uncertainty \, \textrm{beats}\) are counted in \(30 \pm 0.5 \, \textrm{s}\), what is the heart rate and its uncertainty in beats per minute?
+a) Rate = [_]{$E}  [`\textrm{beats/min}`]
 
-$PAR
-Rate = \{ans_rule(10)\}  \(\textrm{beats/min}\)
+b) Uncertainty = [`\pm`] [_]{$F}  [`\textrm{beats/min}`]
 
-$PAR
-Uncertainty = \(\pm\) \{ans_rule(10)\}  \(\textrm{beats/min}\)
+END_PGML
 
-END_TEXT
+BEGIN_PGML_SOLUTION
+a) Since there are 2 sets of 30 seconds in a minute, this is twice the number of counted beats or [$E].
 
-ANS(num_cmp("$E"));
-
-ANS(num_cmp("$F"));
-
-ENDDOCUMENT()
+b) The percent uncertainty is 
+[```
+\frac{[$uncertainty]}{[$beats]} \cdot 100% + \frac{0.5}{30} \cdot 100% = [$margin] %
+```]
+and then the uncertainty in beats per minute is 
+[```\frac{[$margin]}{100} \cdot [$E] = [$F] \;\textrm{beats/min}```]
+END_PGML_SOLUTION
+ENDDOCUMENT();

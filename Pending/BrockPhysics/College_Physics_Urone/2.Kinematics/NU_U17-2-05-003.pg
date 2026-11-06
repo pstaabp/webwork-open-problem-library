@@ -17,43 +17,29 @@
 ## KEYWORDS('acceleration')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl"
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$time         = random(7, 9, 0.01);
+$acceleration = random(5, 7, 0.01);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$A1 = Compute($time * $acceleration * 10);
 
-$time = random(7,9,0.01);
-$acceleration = random(5,7,0.01);
+BEGIN_PGML
+A bullet in a gun is accelerated from the firing chamber to the end of the barrel at an average rate of [`[$acceleration] \times 10^{5} \,\textrm{m/s}^2`] for [`[$time] \times 10^{-4} \, \textrm{s}`]. What is its muzzle velocity (that is, its final velocity)?
 
-$A1 = ($time)*($acceleration)*(10);
+    [_]{$A1} [`\textrm{m/s}`]
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
+END_PGML
 
-A bullet in a gun is accelerated from the firing chamber to the end of the barrel at an average rate of \($acceleration \times 10^{5} \, \(\textrm{m/s}^2\) for \($time \times 10^{-4} \, \(\textrm{s}\). What is its muzzle velocity (that is, its final velocity)?
-
-$PAR
-
-\{ans_rule(40)\} \(\textrm{m/s}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-BEGIN_HINT
+BEGIN_PGML_HINT
 The bullet is originally stationary in the barrel of the gun. This means that its initial velocity is zero.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+Recall that for an object starting at rest, then [`v = at`], then 
+[```
+v  = \left([$acceleration] \times 10^{5} \,\textrm{m/s}^2\right) \cdot \left([$time] \times 10^{-4} \, \textrm{s}\right) = [$A1]\,\textrm{m/s}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

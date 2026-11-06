@@ -17,57 +17,43 @@
 ## KEYWORDS('collision', 'velocity', 'acceleration', 'distance', 'gravity')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$a  = Compute(random(2, 4, 0.1));
+$b  = Compute(random(1, 4, 0.1));
+$A1 = sqrt((2) * (9.8) * ($a));
+$A2 = (($A1)**(2)) / ((2) * ($b / 100));
 
-$a = random(2,4,0.1);
-$b = random(1,4,0.1);
-$A1 = sqrt((2)*(9.8)*($a));
-$A2 = (($A1)**(2))/((2)*($b/100));
+BEGIN_PGML
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
 Consider a grey squirrel falling out of a tree to the ground.
 
-$PAR
+a) If we ignore air resistance in this case (only for the sake of this problem), determine a squirrel's velocity just before hitting the ground, assuming it fell from a height of [`[$a] \, \textrm{m}`].
 
-a) If we ignore air resistance in this case (only for the sake of this problem), determine a squirrel's velocity just before hitting the ground, assuming it fell from a height of \($a \, \(\textrm{m}\).
-$PAR
+    velocity: [_]{$A1}[`\;\textrm{m/s}`]
 
-\{ans_rule(40)\} 
+b) If the squirrel stops in a distance of [`[$b] \, \textrm{cm}`] through bending its limbs, what is its deceleration?
 
-$PAR
-END_TEXT
+    deceleration: [_]{$A2} [`\;\textrm{m/s}^2`]
 
-ANS(num_cmp("$A1"));
+END_PGML
 
-BEGIN_TEXT
-b) If the squirrel stops in a distance of \($b \, \(\textrm{cm}\) through bending its limbs, what is its deceleration?
-$PAR
-
-\{ans_rule(40)\} 
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A2"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+a) We will use [`v^2 = v_0^2 + 2ad`], where [`a=g=9.8\;\textrm{m/s}^2`] and [`v_0=0`] and solve for [`v`] or 
+    [```
+    v = \sqrt{2(9.8\;\textrm{m/s}^2)([$a]\;\textrm{m})} = [$A1]\;\textrm{m/s}
+    ```]
 
-ENDDOCUMENT()
+b) First, recall that [`[$b]\;\textrm{cm} = [$b/100]\;\textrm{m}`].  We'll use the same equation and solve for [`a`] or 
+[```
+a = \frac{v^2-v_0^2}{2d} = \frac{([$A1]\;\textrm{m/s})^2}{2\cdot ([$b/100]\;\textrm{m})}
+= [$A2] \;\textrm{m/s}^2
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

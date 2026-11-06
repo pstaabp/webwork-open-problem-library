@@ -17,45 +17,33 @@
 ## KEYWORDS('velocity', 'speed', 'displacement')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "answerHints.pl",
-                "BrockPhysicsMacros.pl"
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$dist = random(2.00,7.00,0.01);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$A1 = Compute($dist*10**5/4);
 
-$A1 = 96000000;
+BEGIN_PGML
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-Tidal friction is slowing the rotation of the Earth. As a result, the orbit of the Moon is increasing in radius at a rate of approximately \(4\, \textrm{cm/year}\). Assuming this to be a constant rate, how many years will pass before the radius of the Moon's orbit increases by \(3.84 \times 10^{6} \, \textrm{m}\) (which is \(1%\) of its current value)?
+Tidal friction is slowing the rotation of the Earth. As a result, the orbit of the Moon is increasing in radius at a rate of approximately [`4\, \textrm{cm/year}`]. Assuming this to be a constant rate, how many years will pass before the radius of the Moon's orbit increases by [`[$dist] \, \textrm{km}`]?
 
+    [_]{$A1} [`\textrm{years}`]
 
-$PAR
+END_PGML
 
-\{ans_rule(40)\} \(\textrm{years}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Don't forget to convert distances to the same units.
-$PAR
-Is the figure \(1%\) of the current orbital radius relevant to the problem?
-END_HINT
 
-Context()->normalStrings;
+Is the figure [`1%`] of the current orbital radius relevant to the problem?
+END_PGML_HINT
 
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+[```
+[$dist] \, \textrm{km} \cdot 
+\frac{1000\;\textrm{m}}{1\;\textrm{km}} \cdot 
+\frac{100\;\textrm{cm}}{1\;\textrm{m}} \cdot 
+\frac{1\;\textrm{yr}}{4\;\textrm{cm}} = [$A1]\;\textrm{yr}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

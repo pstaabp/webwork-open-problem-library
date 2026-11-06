@@ -16,53 +16,47 @@
 ## Problem('003')
 ## KEYWORDS('units', 'uncertainty')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$percent = random(2,  6);
+$speed   = random(85, 95);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$margin = ($percent / 100) * $speed;
 
-$percent = random(2,6,1);
-$speed = random(85,95,1);
+$E = Compute($speed - $margin);
+$F = Compute($speed + $margin);
+$G = Compute($E * 0.6214);
+$H = Compute($F * 0.6214);
 
-$margin = ($percent/100)*$speed;
+BEGIN_PGML
 
-$E = $speed-$margin;
-$F = $speed+$margin;
-$G = $E*0.6214;
-$H = $F*0.6214;
+a) A car speedometer has a [`[$percent] \, \textrm{%}`] uncertainty. What is the range of possible speeds when it reads [`[$speed] \, \textrm{km/h}`]?
 
-BEGIN_TEXT 
-$PAR
-a) A car speedometer has a \($percent \, \textrm{%}\) uncertainty. What is the range of possible speeds when it reads \($speed \, \textrm{km/h}\)?
+    From [_]{$E}  [`\textrm{km/h}`] to [_]{$F}  [`\textrm{km/h}`]
 
-$PAR
-From \{ans_rule(15)\}  \(\textrm{km/h}\) to \{ans_rule(15)\}  \(\textrm{km/h}\)
+b) Convert this range to miles per hour. ([`1\, \textrm{km} = 0.6214\, \textrm{mi}`])
 
-$PAR
-b) Convert this range to miles per hour. (\(1\, \textrm{km} = 0.6214\, \textrm{mi}\))
+    From [_]{$G}  [`\textrm{mi/h}`] to [_]{$H} [` \textrm{mi/h}`]
 
-$PAR
-From \{ans_rule(15)\}  \(\textrm{mi/h}\) to \{ans_rule(15)\}  \( \textrm{mi/h}\)
+END_PGML
 
-END_TEXT
+BEGIN_PGML_SOLUTION
+a) The uncertainty is [$percent]% of [$speed] [`\textrm{km/h}`] or
 
-ANS(num_cmp("$E"));
+    [``` \frac{[$percent]}{100}\cdot [$speed] = [$margin]```]
 
-ANS(num_cmp("$F"));
+    Therefore the range is 
+    [``` [$speed]-[$margin]=[$E]\quad{\text{to}}\quad[$speed]+[$margin]=[$F]```]
+b) Convert each of these to miles per hour or 
 
-ANS(num_cmp("$G"));
+[``` 
+\begin{aligned}
+    [$E]\frac{\textrm{km}}{\textrm{h}} \cdot
+    \frac{0.6214\;\textrm{mi}}{1\;\textrm{km}} & = [$G] \frac{\textrm{mi}}{\textrm{h}} \\[$F]\frac{\textrm{km}}{\textrm{h}} \cdot
+    \frac{0.6214\;\textrm{mi}}{1\;\textrm{km}} & = [$H] \frac{\textrm{mi}}{\textrm{h}} \\
+    \end{aligned}
+    ```]
+END_PGML_SOLUTION
 
-ANS(num_cmp("$H"));
-
-ENDDOCUMENT()
+ENDDOCUMENT();

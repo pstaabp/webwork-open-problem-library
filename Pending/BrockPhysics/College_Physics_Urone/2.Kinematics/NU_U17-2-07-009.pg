@@ -17,43 +17,49 @@
 ## KEYWORDS('gravity', 'acceleration', velocity', 'distance')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$v = random(12,15,0.1);
+$d = random(5,8,0.1);
+$a  = Compute(sqrt($v**2-2*9.8*$d));
+$A1 = Compute(-($v-$a)/9.8 + ($v+$a)/9.8);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+BEGIN_PGML
 
-$a = 9.37016542;
-$A1 = -(15-$a)/9.8+(15+$a)/9.8;
+You throw a ball straight up with an initial velocity of [`[$v] \, \textrm{m/s}`]. It passes a tree branch on the way up at a height of [`[$d] \, \textrm{m}`]. How much additional time will pass before the ball passes the tree branch on the way back down?
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-You throw a ball straight up with an initial velocity of \(15.0 \, \(\textrm{m/s}\). It passes a tree branch on the way up at a height of \(7.00 \, \(\textrm{m}\). How much additional time will pass before the ball passes the tree branch on the way back down?
+    [_]{$A1} [`\textrm{s}`]
 
-$PAR
+END_PGML
 
-\{ans_rule(40)\} \(\textrm{s}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-$PAR
+
 Also consider using the quadratic formula to find the length of time the ball is above the branch.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+We will use [`y = y_0 + v_0 t -\frac{1}{2} gt^2`] and use [`y_0=0`], [`y=[$d]\;\textrm{m}`] and solve for [`t`]:
+[```
+\begin{aligned}
+[$d]\;\textrm{m} & = 0+ ([$v]\;\textrm{m/s})t - \frac{1}{2} (9.8\;\textrm{m/s}^2)t^2\\
+0 & = [$d*-1]\;\textrm{m} + ([$v]\;\textrm{m/s})t - \frac{1}{2} (9.8\;\textrm{m/s}^2)t^2
+\end{aligned}
+```]
+and use the quadratic formula and to solve for [`t`]
+[```
+\begin{aligned}
+t & = \frac{-[$v]\;\textrm{m/s} \pm \sqrt{([$v]\;\textrm{m/s})^2- 4(-1/2)(9.8\;\textrm{m/s}^2)([$d*-1]\;\textrm{m})}}{2(9.8 \;\textrm{m/s})/2} \\
+& = [@ Round($v/9.8,4)@] \;\textrm{s} \pm [@ Round(sqrt($v**2+2*9.8*(-$d))/9.8,4) @]\;\textrm{s}
+\end{aligned}
+```]
+This means it passes the branch on the way up at the smaller value or 
+[`t_1 = [@ Round($v/9.8,4)@] \;\textrm{s}- [@ Round(sqrt($v**2+2*9.8*(-$d))/9.8,4) @]\;\textrm{s} = [@ Round($v/9.8 - sqrt($v**2-2*9.8*$d)/9.8,4) @]\;\textrm{s}`] and the way down at the larger value or [`t_2 = [@ Round($v/9.8,4)@] \;\textrm{s}+ [@ Round(sqrt($v**2+2*9.8*(-$d))/9.8,4) @]\;\textrm{s} = [@ Round($v/9.8 +sqrt($v**2-2*9.8*$d)/9.8,4) @]\;\textrm{s}`].
 
-ENDDOCUMENT()
+The additional time will be 
+[```
+t_2 - t_1 = [$A1]\;\textrm{s}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

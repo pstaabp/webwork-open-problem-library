@@ -17,27 +17,13 @@
 ## KEYWORDS('displacement', 'velocity', 'acceleration', 'motion')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+BEGIN_PGML
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+>>[!A plot of a piecewise linear function from (0,0) to (2,2) to (3,-3) to (5,-3) to (6,-2)!]{'NU_U17-2-08-008.png'}{450}<<
 
-BEGIN_TEXT
-\{ image( "NU_U17-2-08-008.png", width=>450, height=>450,  
-tex_size=>700, extra_html_tags=>'alt="Graph of a function."' ) \}
-$PAR
-
-The above figure shows the displacement graph for a particle for \(5\,\textrm{s}\). Draw the corresponding velocity and acceleration graphs.
-
-END_TEXT
+The above figure shows the displacement graph for a particle for [`5\,\textrm{s}`]. Draw the corresponding velocity and acceleration graphs.
+END_PGML
 
 ENDDOCUMENT()

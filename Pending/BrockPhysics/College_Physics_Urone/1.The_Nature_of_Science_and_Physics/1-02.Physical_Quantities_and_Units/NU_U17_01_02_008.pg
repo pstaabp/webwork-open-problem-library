@@ -16,35 +16,29 @@
 ## Problem('008')
 ## KEYWORDS('units', 'conversion')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$speed = random(335,350);
 
-$speed = random(335,350,1);
+$E = Compute($speed* 3600/1000);
 
-$E = $speed*3.6;
+BEGIN_PGML
 
-BEGIN_TEXT 
-$PAR
-The speed of sound is measured to be \($speed \, \textrm{m/s}\) on a certain day. What is this in \(\textrm{km/h}\)?
+The speed of sound is measured to be [`[$speed] \, \textrm{m/s}`] on a certain day. What is this in [`\textrm{km/h}`]?
 
-$PAR
-\{ans_rule(40)\}  \(\textrm{km/h}\)
+[_]{$E}  [`\textrm{km/h}`]
 
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$E"));
+BEGIN_PGML_SOLUTION
+[```
+\frac{[$speed]\;\textrm{m}}{\textrm{s}} \cdot 
+\frac{1\;\textrm{km}}{1000\;\textrm{m}} \cdot 
+\frac{60\;\textrm{s}}{1\;\textrm{min}} \cdot 
+\frac{60\;\textrm{min}}{1\;\textrm{km}} = [$E] \frac{\textrm{km}}{\textrm{h}}
+```]
+END_PGML_SOLUTION
 
 ENDDOCUMENT()

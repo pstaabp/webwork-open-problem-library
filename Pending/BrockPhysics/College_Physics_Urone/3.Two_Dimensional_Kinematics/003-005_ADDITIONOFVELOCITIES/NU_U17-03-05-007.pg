@@ -13,58 +13,73 @@
 ## KEYWORDS('angle', 'displacement', 'distance', 'motion', 'speed', 'uniform')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                       "MathObjects.pl",
-	               "PGauxiliaryFunctions.pl",
-	               "PGchoicemacros.pl",
-	               "PGanswermacros.pl",
-                       "PG_CAPAmacros.pl",
-    	               "BrockPhysicsMacros.pl",
-                       "answerHints.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$a    = random(183, 186);
+$sw   = $a - 180;
+$as   = random(255, 265);
+$js   = random(33,  37);
+$b    = random(13,  17);
+$rad1 = $a * pi / 180;
+$rad2 = $b * pi / 180;
+$x    = $as * cos($rad1) + $js * cos($rad2);
+$y    = $as * sin($rad1) + $js * sin(-$rad2);
+$p1   = ($x)**2;
+$p2   = ($y)**2;
+$z    = sqrt($p1 + $p2);
+$t    = atan($y / $x) * 180 / pi;
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+BEGIN_PGML
+A jet airplane flying from Darwin, Australia, has an air speed of [`[$as] \,\textrm{m/s}`] in a direction [`[$sw]^\circ`] south of west. It is in the jet stream, which is blowing at [`[$js]\,\textrm{m/s}`] in a direction  [`[$b]^\circ`] south of east. What is the velocity of the airplane relative to the Earth?
 
-$a= random(183,186,1);
-$sw = $a-180;
-$as = random(255,265,1);
-$js = random(33,37,1);
-$b = random(13,17,1);
-$rad1 = $a*pi/180;
-$rad2 = $b*pi/180;
-$x = $as*cos($rad1)+$js*cos($rad2);
-$y = $as*sin($rad1)+$js*sin(-$rad2);
-$p1 = ($x)**2;
-$p2 = ($y)**2;
-$z = sqrt($p1+$p2);
-$t = atan($y/$x)*180/pi;
+a) Magnitude of velocity: [_]{$z} [`\textrm{m/s}`]
 
+b) Direction: [_]{$t} [`\textrm{degrees South of West}`]
 
+END_PGML
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-A jet airplane flying from Darwin, Australia, has an air speed of \($as \,\textrm{m/s}\) in a direction \($sw^\circ\) south of west. It is in the jet stream, which is blowing at \($js\,\textrm{m/s}\) in a direction  \($b^\circ\) south of east. What is the velocity of the airplane relative to the Earth?
-$PAR
-
-\{ans_rule(40)\} \(\textrm{m/s}\)
-
-$PAR
-
-\{ans_rule(40)\} \(\textrm{degrees South of West}\)
-$PAR
-END_TEXT
-
-ANS(num_cmp("$z"));
-ANS(num_cmp("$t"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Consider trigonometric problem solving strategies in order to answer this question.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+This is just vector addition and we will use the standard cartesian coordinate system with east as the positive [`x`]-axis and north as the positive [`y`]-axis. 
 
-ENDDOCUMENT()
+The angle of the plane is [`[$sw]^{\circ} + 180^{\circ} = [$a]^{\circ}`] and therefore the vector describing the plane's path is  
+[```
+\begin{aligned}
+v_{p} & = \langle [$as] \cos ([$a]^{\circ}), [$a] \sin([$a]^{\circ})\rangle \\
+& = \langle [$as * cos($rad1)],[$as * sin($rad1)]\rangle
+\end{aligned}
+```]
+and the direction of the wind is [`-[$b]^{\circ}`] and the vector of the wind: 
+[```
+\begin{aligned}
+v_{w} & = \langle [$js] \cos (-[$b]^{\circ}), [$js] \sin(-[$b]^{\circ})\rangle \\
+& = \langle [$js * cos(-$rad2)],[$js * sin(-$rad2)]\rangle
+\end{aligned}
+```]
+Adding these is the resultant velocity vector or 
+[```
+\begin{aligned}
+v = v_p+v_w = \langle [$x],[$y] \rangle 
+\end{aligned}
+```]
+
+a) the magnitude of this is 
+
+    [```
+    |v| = \sqrt{v_p^2+v_w^2} = \sqrt{[$x]^2+[$y]^2} = [$z]\;\textrm{m/s}
+    ```]
+
+b) the angle is 
+   [```
+   \theta = \tan^{-1} \left( \frac{[$y]}{[$x]}\right) = [@ atan($y/$x) @]
+   ```]
+   and converting this to degrees is 
+   [```
+   \theta = [$t]^{\circ}
+   ```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

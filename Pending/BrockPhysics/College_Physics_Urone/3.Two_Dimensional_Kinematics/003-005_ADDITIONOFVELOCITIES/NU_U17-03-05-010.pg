@@ -12,67 +12,40 @@
 ## KEYWORDS('angle', 'displacement', 'distance', 'motion', 'speed', 'uniform')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                       "MathObjects.pl",
-	               "PGauxiliaryFunctions.pl",
-	               "PGchoicemacros.pl",
-	               "PGanswermacros.pl",
-                       "PG_CAPAmacros.pl",
-    	               "BrockPhysicsMacros.pl",
-                       "answerHints.pl"
-);
-
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
 $h= random(12,16,1);
 $v = random(1.6,1.8,0.01);
-
 
 $A1 = sqrt(2*9.8*$h);
 $A2 = sqrt(($v)**2+2*9.8*$h);
 $A3 = atan($A1/$v)*180/pi;
 
-
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-A sandal is dropped from the top of a \($h \,\textrm{m}\) high mast on a ship moving at \($v\,\textrm{m/s}\) due south. Calculate the velocity of the sandal when it hits the deck of the ship:
-$PAR
+BEGIN_PGML
+A sandal is dropped from the top of a [`[$h] \,\textrm{m}`] high mast on a ship moving at [`[$v]\,\textrm{m/s}`] due south. Calculate the velocity of the sandal when it hits the deck of the ship:
 
 a) relative to the ship and
-$PAR
 
-\{ans_rule(40)\} \(\textrm{m/s down}\)
+[_]{$z} [`\textrm{m/s down}`]
 
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A1"));
+#ANS(num_cmp("$A1"));
 
-BEGIN_TEXT
+BEGIN_PGML
 b) relative to a stationary observer on shore.
 
-$PAR
+[_]{$z} [`\textrm{m/s}`]
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
+[_]{$z} [`\textrm{degrees below the horizontal and to the south.}`]
 
-$PAR
+END_PGML
 
-\{ans_rule(40)\} \(\textrm{degrees below the horizontal and to the south.}\)
+#ANS(num_cmp("$A2"));
+#ANS(num_cmp("$A3"));
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A2"));
-ANS(num_cmp("$A3"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Consider how the movement of the ship affects the movement of the sandal as it falls.
-END_HINT
-
-Context()->normalStrings;
+END_PGML_HINT
 
 ENDDOCUMENT()

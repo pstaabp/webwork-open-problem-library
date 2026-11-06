@@ -17,43 +17,31 @@
 ## KEYWORDS('acceleration', 'velocity', 'distance', 'uniform')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl",
-                "answerHints.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$a  = random(0.3, 0.8, 0.01);
+$t  = random(5,   9,   0.1);
+$v  = random(10,  13,  0.1);
+$A1 = Compute($v + $a*$t);
 
-$a = random(0.3,0.8,0.01);
-$t = random(5,9,0.1);
-$v = random(10,13,0.1);
-$A1 = ($v)+(($a)*($t));
+BEGIN_PGML
+A bicycle racer sprints at the end of a race to clinch a victory. The racer has an initial velocity of [`[$v] \, \textrm{m/s}`] and accelerates at the rate of [`[$a] \, \textrm{m/s}^2`]  for [`[$t] \, \textrm{s}`].  What is his final velocity? 
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-A bicycle racer sprints at the end of a race to clinch a victory. The racer has an initial velocity of \($v \, \(\textrm{m/s}\) and accelerates at the rate of \($a \, \(\textrm{m/s}^2\)  for \($t \, \(\textrm{s}\).  What is his final velocity? 
+    [_]{$A1} [`\textrm{m/s}`]
 
-$PAR
+END_PGML
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-BEGIN_HINT
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+This uses the equation [`v = v_0 + at`] or
 
-ENDDOCUMENT()
+[```
+v = [$v]\;\textrm{m/s} + ([$a]\;\textrm{m/s}^2)([$t]\;\textrm{s}) = [$A1] \;\textrm{m/s}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

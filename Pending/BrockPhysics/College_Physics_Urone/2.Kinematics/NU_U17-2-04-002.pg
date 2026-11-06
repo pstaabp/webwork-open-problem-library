@@ -17,47 +17,46 @@
 ## KEYWORDS('acceleration', 'deceleration')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl"
-    
-);
-
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
-
-$A1 = 5.76;
-$A2 = 20.55;
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
 
-BEGIN_TEXT
-Dr. John Paul Stapp was U.S. Air Force officer who studied the effects of extreme deceleration on the human body. On December 10, 1954, Stapp rode a rocket sled, accelerating from rest to a top speed of \(282 \textrm{m/s}\) (\(1015 \textrm{km/h}\)) in \(5.00 \textrm{s}\), and was brought jarringly back to rest in only \(1.40 \textrm{s}\)! Calculate the magnitude of his (a) acceleration as he sped up and (b) acceleration as he slowed down. Express each in multiples of \(g\) (\(\textrm{9.80 m/s}^{2}\)) by taking its ratio to the acceleration of gravity.
-$PAR
-a)  
-$PAR
+$A1 = Compute(5.76);
+$A2 = Compute(20.55);
 
-\{ans_rule(40)\} \(g\)
+BEGIN_PGML
+Dr. John Paul Stapp was U.S. Air Force officer who studied the effects of extreme deceleration on the human body. On December 10, 1954, Stapp rode a rocket sled, accelerating from rest to a top speed of [`282 \textrm{m/s}`] ([`1015 \textrm{km/h}`]) in [`5.00 \textrm{s}`], and was brought jarringly back to rest in only [`1.40 \textrm{s}`]! Calculate the following: 
 
-$PAR
-END_TEXT
+a)  the magnitude of his acceleration as he sped up
 
-ANS(num_cmp("$A1"));
+    [_]{$A1} [`g`]
 
-BEGIN_TEXT
-b) 
-$PAR
+b) his acceleration as he slowed down.
 
-\{ans_rule(40)\} \(g\)
+    [_]{$A2} [`g`]
 
-$PAR
-END_TEXT
+*Note: Express each in multiples of [`g`] ([`\textrm{9.80 m/s}^{2}`]) by taking its ratio to the acceleration of gravity.*
 
-ANS(num_cmp("$A2"));
+END_PGML
 
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+a) The acceleration as he speeds up in [`\textrm{m/s$^2$}`] is 
+    [```
+    a_1 = \frac{v - v_0}{t_1} = \frac{282\text{ m/s} - 0\text{ m/s}}{5.00\text{ s}} = 56.4\text{ m/s}^2
+    ```]
+    In terms of [`g`], this is 
+    [```
+    \frac{a_1}{g} = \frac{56.4\text{ m/s}^2}{9.80\text{ m/s}^2} \approx 5.7551\text{ }g
+    ```]
+
+b) The acceleration as he slows down in [`\textrm{m/s$^2$}`] is 
+[```
+a_2 = \frac{v_{\text{final}} - v_{\text{initial}}}{t_2} = \frac{0\text{ m/s} - 282\text{ m/s}}{1.40\text{ s}} = -201.4286\text{ m/s}^2
+```]
+    In terms of [`g`] this is
+    [```
+    \text{Acceleration in } g = \frac{-201.4286\text{ m/s}^2}{9.80\text{ m/s}^2} \approx -20.5539\text{ }g
+    ```]
+
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

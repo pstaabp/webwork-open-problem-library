@@ -16,47 +16,36 @@
 ## Problem('001')
 ## KEYWORDS('units', 'conversion')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+Context('Numeric');
 
 $speed = random(90,100,1);
-
-$E = $speed*1000/3600;
+$E = Compute($speed*1000/3600);
 $F = $speed/1.609;
 
-BEGIN_TEXT 
-$PAR
-The speed limit on some interstate highways is roughly \($speed \; \textrm{km/h}\).
+BEGIN_PGML
 
-$PAR
-What is this in meters per second?
+The speed limit on some interstate highways is roughly [`[$speed] \; \textrm{km/h}`].
 
-$PAR
+What is this in meters per second? 
 
-\{ans_rule(40)\} \( \; \textrm{m/s}\)
+    [_]{$E}  [` \; \textrm{m/s}`]
 
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$E"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 How many seconds are in an hour?
-END_HINT
-Context()->normalStrings;
+END_PGML_HINT
 
-
+BEGIN_PGML_SOLUTION
+[```
+\frac{[$speed]\;\textrm{km}}{\textrm{h}} \cdot 
+\frac{1\;\textrm{h}}{60\;\textrm{min}} \cdot 
+\frac{1\;\textrm{min}}{60\;\textrm{sec}} \cdot 
+\frac{1000\;\textrm{m}}{1\;\textrm{km}} = [$E] \frac{\textrm{m}}{\textrm{s}}
+```]
+END_PGML_SOLUTION
 
 ENDDOCUMENT()

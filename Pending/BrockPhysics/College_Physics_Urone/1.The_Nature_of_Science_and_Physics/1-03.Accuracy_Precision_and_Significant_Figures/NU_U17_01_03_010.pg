@@ -16,46 +16,37 @@
 ## Problem('010')
 ## KEYWORDS('units', 'uncertainty')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$uncertainty   = random(2,   3,   1);
+$measurement_1 = random(110, 125, 1);
+$measurement_2 = random(75,  85,  1);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$E = Compute(($uncertainty / $measurement_1) * 100);
+$F = Compute(($E / 100) * $measurement_2);
 
-$uncertainty = random(2,3,1);
-$measurement_1 = random(110,125,1);
-$measurement_2 = random(75,85,1);
+BEGIN_PGML
 
-$E = ($uncertainty/$measurement_1)*100;
-$F = ($E/100)*$measurement_2;
+a) A person's blood pressure is measured to be [`[$measurement_1] \pm [$uncertainty] \, \textrm{mm Hg}`]. What is its percent uncertainty?
 
-BEGIN_TEXT 
-$PAR
-a) A person's blood pressure is measured to be \($measurement_1 \pm $uncertainty \, \textrm{mm Hg}\). What is its percent uncertainty?
+    [_]{$E}  [`\textrm{%}`]
 
-$PAR
-\{ans_rule(40)\}  \(\textrm{%}\)
+b) Assuming the same percent uncertainty, what is the uncertainty in a blood pressure measurement of [`[$measurement_2] \, \textrm{mm Hg}`]?
 
-$PAR
-b) Assuming the same percent uncertainty, what is the uncertainty in a blood pressure measurement of \($measurement_2 \, \textrm{mm Hg}\)?
+    [_]{$E}  [`\textrm{mm Hg}`]
 
-$PAR
-\{ans_rule(40)\}  \(\textrm{mm Hg}\)
+END_PGML
 
-END_TEXT
+BEGIN_PGML_SOLUTION
+a) The uncertainty in percent is 
+    [```
+    \frac{[$uncertainty]}{[$measurement_1]}\cdot 100% = [$E]%
+    ```]
+b) The uncertainty is [$E]% of [$measurement_2] [`\textrm{mm Hg}`] or
 
-ANS(num_cmp("$E"));
+    [``` \frac{[$E]}{100}\cdot [$measurement_2] = [$F] \textrm{mm Hg}```]
 
-ANS(num_cmp("$F"));
+END_PGML_SOLUTION
 
-ENDDOCUMENT()
+ENDDOCUMENT();

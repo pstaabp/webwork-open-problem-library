@@ -16,50 +16,47 @@
 ## Problem('018')
 ## KEYWORDS('units', 'conversion', 'uncertainty')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
+
+$diameter             = random(7.25,  7.75,  0.25);
+$distance             = random(3,     3.5,   0.25);
+$uncertainty_diameter = random(0.001, 0.003, 0.001);
+$uncertainty_distance = random(0.001, 0.003, 0.001);
+
+$E = Compute(pi * ((0.5 * $diameter)**2) * $distance);
+$F = Compute(
+    (
+        ($uncertainty_diameter / $diameter) +
+            ($uncertainty_distance / $distance)
+    ) * $E
 );
 
-TEXT(beginproblem());
+BEGIN_PGML
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+A car engine moves a piston with a circular cross section of [`[$diameter] \pm [$uncertainty_diameter] \, \textrm{cm}`] diameter a distance of [`[$distance] \pm [$uncertainty_distance] \, \textrm{cm}`] to compress the gas in the cylinder.
 
-$diameter = random(7.25,7.75,0.25);
-$distance = random(3,3.5,0.25);
-$uncertainty_diameter = random(0.001,0.003,0.001);
-$uncertainty_distance = random(0.001,0.003,0.001);
-
-$E = pi*((0.5*$diameter)**2)*$distance;
-$F = (($uncertainty_diameter/$diameter)+($uncertainty_distance/$distance))*$E;
-
-BEGIN_TEXT
-$PAR
-A car engine moves a piston with a circular cross section of \($diameter \pm $uncertainty_diameter \, \textrm{cm}\) diameter a distance of \($distance \pm $uncertainty_distance \, \textrm{cm}\) to compress the gas in the cylinder.
-
-$PAR
 a) By what amount is the gas decreased in volume in cubic centimeters?
 
-$PAR
-\{ans_rule(40)\} \( \textrm{cm}^3\)
+    [_]{$E} [` \textrm{cm}^3`]
 
-$PAR
 b) Find the uncertainty in this volume.
 
-$PAR
-\{ans_rule(40)\} \( \textrm{cm}^3\)
+    [_]{$F} [` \textrm{cm}^3`]
 
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$E"));
+BEGIN_PGML_SOLUTION
+a) This is the volume of a cylinder or 
 
-ANS(num_cmp("$F"));
+    [```
+    V = \pi r^2 h = \pi ([$diameter]/2)^2\cdot([$distance]) = [$E] \;\textrm{cm}^3
+    ```]
 
-ENDDOCUMENT()
+b) This is 
+[```
+\left(\frac{[$uncertainty_diameter]}{[$diameter]} + \frac{[$uncertainty_distance]}{[$distance]} \right) [$E] = [$F]\; \textrm{cm}^3
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

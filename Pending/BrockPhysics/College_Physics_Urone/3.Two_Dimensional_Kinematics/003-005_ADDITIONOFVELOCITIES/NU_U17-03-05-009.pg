@@ -13,63 +13,37 @@
 ## KEYWORDS('angle', 'displacement', 'distance', 'motion', 'speed', 'uniform')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                       "MathObjects.pl",
-	               "PGauxiliaryFunctions.pl",
-	               "PGchoicemacros.pl",
-	               "PGanswermacros.pl",
-                       "PG_CAPAmacros.pl",
-    	               "BrockPhysicsMacros.pl",
-                       "answerHints.pl"
-);
-
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
 $A1 = 63.5;
 $A2 = 29.6;
 $A3 = 85.0;
 
-
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-A jet stream is blowing at \(45.0 \, \(\textrm{m/s}\) in a direction \(20.0^\circ\) south of east. An airplane moves in a direction \(45.0^\circ\) south of west relative to Earth, and its direction of motion relative to the air is \(5.00^\circ\) south of west.
-$PAR
+BEGIN_PGML
+A jet stream is blowing at [`45.0 \,\textrm{m/s}`] in a direction [`20.0^\circ`] south of east. An airplane moves in a direction [`45.0^\circ`] south of west relative to Earth, and its direction of motion relative to the air is [`5.00^\circ`] south of west.
 
 a) What is the airplane's speed relative to the air?
-$PAR
 
-\{ans_rule(40)\} \(\textrm{m}\)
+[_]{$z} [`\textrm{m}`]
 
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A1"));
+#ANS(num_cmp("$A1"));
 
-BEGIN_TEXT
+BEGIN_PGML
 b) What is the airplane's speed relative to the Earth?
 
-$PAR
+[_]{$z} [`\textrm{m}`]
 
-\{ans_rule(40)\} \(\textrm{m}\)
+[_]{$z} [`\textrm{degrees east of north}`]
 
-$PAR
+END_PGML
 
-\{ans_rule(40)\} \(\textrm{degrees east of north}\)
+#ANS(num_cmp("$A2"));
+#ANS(num_cmp("$A3"));
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A2"));
-ANS(num_cmp("$A3"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Consider trigonometric problem solving strategies in order to answer this question.
-END_HINT
-
-Context()->normalStrings;
+END_PGML_HINT
 
 ENDDOCUMENT()

@@ -16,47 +16,51 @@
 ## Problem('009')
 ## KEYWORDS('units', 'conversion')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl','PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$speed = random(3.5,4.5,0.1);
 
-$speed = random(3.5,4.5,0.5);
+$E = Compute(($speed/100/365/24/3600)*10**9);
+$F = Compute($speed/100/1000*10**6);
 
-$E = ($speed/100/365/24/3600)*10**9;
-$F = $speed/100/1000*10**6;
+BEGIN_PGML
+Tectonic plates are large segments of the Earth's crust that move slowly. Suppose that one such plate has an average speed of [`[$speed] \, \textrm{cm/year}`].
 
-BEGIN_TEXT
-$PAR 
-Tectonic plates are large segments of the Earth's crust that move slowly. Suppose that one such plate has an average speed of \($speed \, \textrm{cm/year}\).
+a) What distance does it move in [`1\, \textrm{s}`] at this speed?
 
-$PAR
-a) What distance does it move in \(1\, \textrm{s}\) at this speed?
+    [_]{$E} [`\times 10^{-9}\, \textrm{m}`]
 
-$PAR
-\{ans_rule(40)\} \(\times 10^{-9}\, \textrm{m}\)
-
-$PAR
 b) What is its speed in kilometers per million years?
 
-$PAR
-\{ans_rule(40)\}  \( \textrm{km/My}\)
+    [_]{$F} [` \textrm{km/My}`]
 
-END_TEXT
+Use the fact that one year is 365.25 years. 
+END_PGML
 
-ANS(num_cmp("$E"));
+BEGIN_PGML_SOLUTION
 
-ANS(num_cmp("$F"));
+a) The distance moved is
+    [```
+    1\;\textrm{s} \cdot 
+    \frac{1\;\textrm{min}}{60\;\textrm{s}} \cdot
+    \frac{1\;\textrm{h}}{60\;\textrm{min}} \cdot
+    \frac{1\;\textrm{day}}{24\;\textrm{h}} \cdot
+    \frac{1\;\textrm{yr}}{365.25\;\textrm{day}} \cdot
+    \frac{[$speed]\;\textrm{cm}}{1\;\textrm{yr}} \cdot
+    \frac{1\;\textrm{m}}{100\;\textrm{cm}}
+      = [$E] \times 10^{-9} \; \textrm{m}
+    ```]
+
+b) The average speed in [`\textrm{km/My}`] is 
+[```
+[$speed] \frac{\textrm{cm}}{\textrm{yr}} \cdot 
+\frac{1\;\textrm{m}}{100\;\textrm{cm}} \cdot
+\frac{1\;\textrm{km}}{1000\;\textrm{m}} \cdot
+\frac{10^6\;\textrm{yr}}{1\;\textrm{My}} = 
+[$F] \frac{\textrm{km}}{\textrm{My}}
+```]
+END_PGML_SOLUTION
 
 ENDDOCUMENT()

@@ -16,47 +16,41 @@
 ## Problem('016')
 ## KEYWORDS('units', 'conversion', 'uncertainty')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$uncertainty = random(0.0001, 0.0003, 0.0001);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$E = Compute(($uncertainty / 0.4539) * 100);
+$F = Compute((1 / ($E / 100)) * (1 / 0.4539));
 
-$uncertainty = random(0.0001,0.0003,0.0001);
+BEGIN_PGML
 
-$E = ($uncertainty/0.4539)*100;
-$F = (1/($E/100))*(1/0.4539);
+When non-metric units were used in the United Kingdom, a unit of mass called the pound-mass (lbm) was employed, where [`1\, \textrm{lbm} = 0.4539\, \textrm{kg}`].
 
-BEGIN_TEXT
-$PAR
-When non-metric units were used in the United Kingdom, a unit of mass called the pound-mass (lbm) was employed, where \(1\, \textrm{lbm} = 0.4539\, \textrm{kg}\).
+a) If there is an uncertainty of [`[$uncertainty] \, \textrm{kg}`] in the pound-mass unit, what is its percent uncertainty?
 
-$PAR
-a) If there is an uncertainty of \($uncertainty \, \textrm{kg}\) in the pound-mass unit, what is its percent uncertainty?
+    [_]{$E} [`\textrm{%}`]
 
-$PAR
-\{ans_rule(40)\} \(\textrm{%}\)
+b) Based on that percent uncertainty, what mass in pound-mass has an uncertainty of [`1\, \textrm{kg}`] when converted to kilograms?
 
-$PAR
-b) Based on that percent uncertainty, what mass in pound-mass has an uncertainty of \(1\, \textrm{kg}\) when converted to kilograms?
+    [_]{$F} [` \textrm{lbm}`]
 
-$PAR
-\{ans_rule(40)\} \( \textrm{lbm}\)
+END_PGML
 
-END_TEXT
+BEGIN_PGML_SOLUTION
+a) The uncertainty in percent is 
+    [```
+    \frac{[$uncertainty]}{0.4539\;\textrm{kg}}\cdot 100% = [$E]%
+    ```]
+b) First convert to [`\textrm{lbm}`]:
+[```
+1\;\textrm{kg} \cdot \frac{1\;\textrm{lbm}}{0.4539\;\textrm{kg}} = [@ Round(1/0.4539,3) @]\;\textrm{lbm}
+```]
+And then using the uncertainty in a) 
+[```
+[@ Round(1/0.4539,3) @]\;\textrm{lbm} \cdot \frac{1}{[$E]/100} = [$F] \; \textrm{lbm}
+```]
+END_PGML_SOLUTION
 
-ANS(num_cmp("$E"));
-
-ANS(num_cmp("$F"));
-
-ENDDOCUMENT()
+ENDDOCUMENT();

@@ -16,75 +16,37 @@
 ## KEYWORDS('displacement', 'distance')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl",
-                "answerHints.pl",
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint = 3;
 
 $a = 7;
 $b = 7;
 $c = 7;
 
-Context()->texStrings;
-BEGIN_TEXT
-
-\{ image( "NU_U17-2-01.png", width=>400, height=>400,  tex_size=>700, extra_html_tags=>'alt="Paths."' ) \}
-
-$PAR
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-
-$PAR
+BEGIN_PGML
+>>[!Paths!]{'NU_U17-2-01.png'}{400}<<
 
 Find the following for path A:
 
-$PAR
-a) The distance traveled.
+a) The distance traveled. [_]{$a}[`\;\textrm{m}`]
 
-$PAR
+b) The magnitude of the displacement from start to finish. [_]{$b}[`\;\textrm{m}`]
 
-\{ans_rule(40)\} \(\textrm{m}\)
-END_TEXT
+c) The displacement from start to finish. [_]{$c}[`\;\textrm{m}`]
+END_PGML
 
-ANS(num_cmp("$a"));
-
-BEGIN_TEXT
-$PAR
-b) The magnitude of the displacement from start to finish.
-$PAR
-
-\{ans_rule(40)\} \(\textrm{m}\)
-END_TEXT
-
-ANS(num_cmp("$b"));
-
-BEGIN_TEXT
-$PAR
-c) The displacement from start to finish.
-$PAR
-
-\{ans_rule(40)\} \(\textrm{m}\)
-END_TEXT
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 a) Remember that distance is a scalar, and therefore has no sign.
-$PAR
+
 b) Although displacement is a vector, and therefore has a sign, the magnitude of the displacement is a scalar, and therefore is either positive or zero.
-$PAR
+
 c) Remember that displacement is a vector, and therefore has a sign.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
 
-ANS(num_cmp("$c"));
+All of these are the same or [` 7\;\textrm{m}`].
 
-ENDDOCUMENT()
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

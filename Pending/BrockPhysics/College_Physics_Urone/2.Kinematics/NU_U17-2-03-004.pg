@@ -17,45 +17,31 @@
 ## KEYWORDS('velocity', 'displacement')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "answerHints.pl",
-                "BrockPhysicsMacros.pl"
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$velocity     = random(4,   8,   0.1);
+$displacement = random(500, 700);
 
-$velocity = random(4,8,0.1);
-$displacement = random(500,700,1);
+$A1 = Compute($displacement * 10**5 / $velocity);
 
-$A1 = ($displacement)*(1000)*(100)/($velocity);
+BEGIN_PGML
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-Land west of the San Andreas fault in southern California is moving at an average velocity of about \($velocity\, \textrm{cm/year}\) northwest relative to land east of the fault. Los Angeles is west of the fault and may thus someday be at the same latitude as San Francisco, which is east of the fault. How far in the future will this occur if the displacement to be made is \($displacement \,\textrm{km}\) northwest, assuming the motion remains constant?
+Land west of the San Andreas fault in southern California is moving at an average velocity of about [`[$velocity]\, \textrm{cm/year}`] northwest relative to land east of the fault. Los Angeles is west of the fault and may thus someday be at the same latitude as San Francisco, which is east of the fault. How far in the future will this occur if the displacement to be made is [`[$displacement] \,\textrm{km}`] northwest, assuming the motion remains constant?
 
-$PAR
+    [_]{$A1} [`\textrm{years}`] 
 
-\{ans_rule(40)\} \(\textrm{years}\) 
+END_PGML
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Remember to convert to the same units of distance.
-END_HINT
-
-Context()->normalStrings;
-
-ENDDOCUMENT()
+END_PGML_HINT
+BEGIN_PGML_SOLUTION
+[```
+[$displacement]\;\textrm{km} \cdot 
+\frac{1000\;\textrm{m}}{1\;\textrm{km}} \cdot
+\frac{100\;\textrm{cm}}{1\;\textrm{m}} \cdot
+\frac{1\;\textrm{yr}}{[$velocity]\;\textrm{cm}} = [$A1]\;\textrm{yr}
+```]
+END_PGML_SOLUTION
+ENDDOCUMENT();

@@ -16,35 +16,24 @@
 ## Problem('006')
 ## KEYWORDS('units', 'conversion')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$soda = random(50, 350);
+$E    = Compute(375 - $soda);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+BEGIN_PGML
 
-$soda = random(50,350,1);
+A can contains [`375 \, \textrm{mL}`] of soda. How much is left after [`[$soda] \, \textrm{mL}`] is removed?
 
-$E = 375-$soda;
+[_]{$E}  [`\textrm{mL}`]
 
-BEGIN_TEXT 
-$PAR
-A can contains \(375 \, \textrm{mL}\) of soda. How much is left after \($soda \, \textrm{mL}\) is removed?
+END_PGML
 
-$PAR
-\{ans_rule(40)\}  \(\textrm{mL}\)
+BEGIN_PGML_SOLUTION
+[```
+375\;\textrm{mL} - [$soda]\;\textrm{mL} = [$E]\;\textrm{mL}
+```]
+END_PGML_SOLUTION
 
-END_TEXT
-
-ANS(num_cmp("$E"));
-
-ENDDOCUMENT()
+ENDDOCUMENT();

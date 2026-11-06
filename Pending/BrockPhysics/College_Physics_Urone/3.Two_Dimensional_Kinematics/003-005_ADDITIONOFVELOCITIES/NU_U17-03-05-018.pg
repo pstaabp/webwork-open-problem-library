@@ -13,20 +13,7 @@
 ## KEYWORDS('angle', 'displacement', 'distance', 'motion', 'speed', 'uniform')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                       "MathObjects.pl",
-	               "PGauxiliaryFunctions.pl",
-	               "PGchoicemacros.pl",
-	               "PGanswermacros.pl",
-                       "PG_CAPAmacros.pl",
-    	               "BrockPhysicsMacros.pl",
-                       "answerHints.pl"
-);
-
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
 $va = random(275,285,1);
 $d = random(2995,3005,1);
@@ -41,45 +28,33 @@ $p2 = ($y)**2;
 $A2 = sqrt($p1+$p2);
 $A3 = atan(-$y/$x)*180/pi;
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-A commercial airplane has an air speed of \($va,\textrm{m/s}\) due east and flies with a strong tailwind. It travels \($d\,\textrm{km}\) in a direction \($a^\circ\) south of east in \(1.50\,\textrm{h}\).
-$PAR
+BEGIN_PGML
+A commercial airplane has an air speed of [`[$va],\textrm{m/s}`] due east and flies with a strong tailwind. It travels [`[$d]\,\textrm{km}`] in a direction [`[$a]^\circ`] south of east in [`1.50\,\textrm{h}`].
 
 a) What was the velocity of the plane relative to the ground?
-$PAR
 
-\{ans_rule(40)\}\(\textrm{m/s}\)
+[_]{$z}[`\textrm{m/s}`]
 
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A1"));
+#ANS(num_cmp("$A1"));
 
-BEGIN_TEXT
+BEGIN_PGML
 b) Calculate the magnitude and direction of the tailwind's velocity.
 
-$PAR
+[_]{$z} [`\textrm{m/s}`]
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
+[_]{$z} [`\textrm{degrees South of East}`]
 
-$PAR
-
-\{ans_rule(40)\} \(\textrm{degrees South of East}\)
-$PAR
 Is this reasonable?
 
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A2"));
-ANS(num_cmp("$A3"));
+#ANS(num_cmp("$A2"));
+#ANS(num_cmp("$A3"));
 
-BEGIN_HINT
+BEGIN_PGML_HINT
 Consider trigonometric problem solving strategies such as the Pythagorean theorem in order to solve this problem.
-END_HINT
-
-Context()->normalStrings;
+END_PGML_HINT
 
 ENDDOCUMENT()  

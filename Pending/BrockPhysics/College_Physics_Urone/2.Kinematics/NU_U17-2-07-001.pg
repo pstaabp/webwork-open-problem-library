@@ -16,48 +16,38 @@
 ## KEYWORDS('acceleration', 'velocity', 'distance', 'uniform', 'gravity')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$t  = random(1,  4,  0.01);
+$v  = random(12, 20, 0.1);
+$A1 = Compute($v * $t -9.8 * $t**2/2);
+$A2 = Compute($v -9.8 * $t);
 
-$t = random(1,4,0.01);
-$v = random(12,20,0.1);
-$A1 = ($v)*($t)+(0.5)*(-9.8)*(($t)**(2));
-$A2 = ($v)+(-9.8)*($t);
+BEGIN_PGML
+Calculate the displacement and velocity at time [`[$t] \, \textrm{s}`] for a ball thrown straight up with an initial velocity of [`[$v] \, \textrm{m/s}`].
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-Calculate the displacement and velocity at time \($t \, \(\textrm{s}\) for a ball thrown straight up with an initial velocity of \($v \, \(\textrm{m/s}\).
+a) Displacement = [_]{$A1}[`\textrm{m}`]
 
-$PAR
+b) Velocity = [_]{$A1} [`\textrm{m/s}`]
 
-Displacement = \{ans_rule(40)\} \(\textrm{m}\)
+END_PGML
 
-$PAR
-
-Velocity = \{ans_rule(40)\} \(\textrm{m/s}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-ANS(num_cmp("$A2"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
 
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+a) Use the equation [`x = x_0 + v_0 t + \frac{1}{2} a t^2`] with [`x_0=0`] and [`a = -g = -9.8\;\textrm{m/s}^2`]
+[```
+x = [$v]\;\textrm{m/s} \cdot ([$t]\;\textrm{s})-\frac{1}{2}(9.8\;\textrm{m/s}^2)([$t]\;\textrm{s})^2 = [$A1]\;\textrm{m}
+```]
+
+b) The velocity is 
+[```
+v = v_0 + a t = [$v]\;\textrm{m/s} -(9.8\;\textrm{m/s}^2)([$t]\;\textrm{s})
+= [$A2]\;\textrm{m/s}
+```]
+END_PGML_SOLUTION
+ENDDOCUMENT();

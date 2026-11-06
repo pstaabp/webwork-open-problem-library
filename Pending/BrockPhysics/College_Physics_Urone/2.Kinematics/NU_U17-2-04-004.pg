@@ -17,50 +17,43 @@
 ## KEYWORDS('acceleration')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl",
-                "answerHints.pl"
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$speed = random(5,  8,  0.01);
+$time  = random(50, 70, 0.1);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$A1 = Compute($speed * 1000 / $time);
+$A2 = Compute($A1 / 9.8);
 
-$speed = random(5,8,0.01);
-$time = random(50,70,0.1);
+BEGIN_PGML
 
-$A1 = ($speed)*(1000)/($time);
-$A2 = ($A1)/(9.8);
+Assume that an intercontinental ballistic missile goes from rest to a suborbital speed of [`[$speed] \, \textrm{km/s}`] in [`[$time] \, \textrm{s}`] (the actual speed and time are classified). What is its average acceleration in [`\textrm{m/s}^2`] and in multiples of [`g`]?
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
+    a) The average acceleration is [_]{$A1} [`\textrm{m/s}^2`]
 
-Assume that an intercontinental ballistic missile goes from rest to a suborbital speed of \($speed \, \textrm{km/s}\) in \($time \, \textrm{s}\) (the actual speed and time are classified). What is its average acceleration in \(\textrm{m/s}^2\) and in multiples of \(g\)?
+    b) The acceleration in terms of [`g`] is [_]{$A2} [`g`]
 
+*Note: use [`g=9.8\;\textrm{m/s}^2`] for any relevant calculations.*
+END_PGML
 
-$PAR
-
-\{ans_rule(40)\} \(\textrm{m/s}^2\)
-$PAR
-\{ans_rule(38)\} \(g\)
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-ANS(num_cmp("$A2"));
-BEGIN_HINT
+BEGIN_PGML_HINT
 How do the units of velocity and acceleration relate to each other?
-$PAR
-How does the quantity \(g\) relate to the acceleration of the missile?
-END_HINT
 
-Context()->normalStrings;
-ENDDOCUMENT()
+How does the quantity [`g`] relate to the acceleration of the missile?
+END_PGML_HINT
+
+BEGIN_PGML_SOLUTION
+a) For this use
+[```
+a = \frac{v}{t} = \frac{[$speed]\;\textrm{m/s}}{[$time]\;\textrm{s}} 
+= [$A1] \textrm{m/s}^2
+```]
+
+b) As a mutliple of [`g`], divide this by [`g`] or 
+
+    [```
+    \frac{[$A1]}{9.8 \; \textrm{m/s}^2} = [$A2]
+    ```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

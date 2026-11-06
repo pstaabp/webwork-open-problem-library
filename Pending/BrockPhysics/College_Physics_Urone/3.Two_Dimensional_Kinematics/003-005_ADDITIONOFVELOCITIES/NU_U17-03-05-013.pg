@@ -13,60 +13,36 @@
 ## KEYWORDS('angle', 'displacement', 'distance', 'motion', 'speed', 'uniform')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                       "MathObjects.pl",
-	               "PGauxiliaryFunctions.pl",
-	               "PGchoicemacros.pl",
-	               "PGanswermacros.pl",
-                       "PG_CAPAmacros.pl",
-    	               "BrockPhysicsMacros.pl",
-                       "answerHints.pl"
-);
-
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
 $A1 = 1.57;
 $A2 = 2.02*10**10;
 
-
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-\{ image( "NU_U17-03-05-012.png", width=>1000, height=>235,  
-tex_size=>700, extra_html_tags=>'alt="image."' ) \}
-$PAR
+BEGIN_PGML
+[@  image( "NU_U17-03-05-012.png", width=>1000, height=>235,  
+tex_size=>700, extra_html_tags=>'alt="image."' )  @]*
 
 a) Use the distance and velocity data in the above image to find the rate of expansion as a function of distance.
-$PAR
 
-\{ans_rule(40)\} \(\textrm{x}\) \(10^{-18}\) \(s^{-1}\)
+[_]{$z} [`\textrm{x}`] [`10^{-18}`] [`s^{-1}`]
 
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A1"));
+#ANS(num_cmp("$A1"));
 
-BEGIN_TEXT
+BEGIN_PGML
 b) If you extrapolate back in time, how long ago would all of the galaxies have been at approximately the same position?
 
-$PAR
+[_]{$z} [`\textrm{years}`]
 
-\{ans_rule(40)\} \(\textrm{years}\)
-
-$PAR
 The two parts of this problem give you some idea of how the Hubble constant for universal expansion and the time back to the Big Bang are determined, respectively.
-$PAR
-END_TEXT
 
-ANS(num_cmp("$A2"));
+END_PGML
 
-BEGIN_HINT
+#ANS(num_cmp("$A2"));
+
+BEGIN_PGML_HINT
 Remember to take the average of the values found from each galaxy in order to find the answer in part a).
-END_HINT
-
-Context()->normalStrings;
+END_PGML_HINT
 
 ENDDOCUMENT()

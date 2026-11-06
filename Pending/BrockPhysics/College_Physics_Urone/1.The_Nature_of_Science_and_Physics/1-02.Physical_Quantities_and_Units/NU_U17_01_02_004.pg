@@ -16,34 +16,26 @@
 ## Problem('004')
 ## KEYWORDS()
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl','PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$E = Compute(100*3/3.281);
 
-$E = 100*3/3.281;
+BEGIN_PGML
 
-BEGIN_TEXT 
-$PAR
-American football is played on a field \(100 \, \textrm{yards}\) long, excluding the end zones. How long is the field in meters? (Assume that \(1 \, \textrm{meter}\) equals \(3.281 \, \textrm{feet}\).)
+American football is played on a field [`100 \, \textrm{yards}`] long, excluding the end zones. How long is the field in meters? (Assume that [`1 \, \textrm{meter}`] equals [`3.281 \, \textrm{feet}`].)
 
-$PAR
-\{ans_rule(40)\} \( \, \textrm{m}\)
+[_]{$E} [` \, \textrm{m}`]
 
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$E"));
-
+BEGIN_PGML_SOLUTION
+[```
+100\;\textrm{yds} \cdot 
+\frac{3\;\textrm{ft}}{1\;\textrm{yd}} \cdot 
+\frac{1\;\textrm{m}}{3.281\;\textrm{ft}}  = [$E] \;\textrm{m}
+```]
+END_PGML_SOLUTION
 
 ENDDOCUMENT()

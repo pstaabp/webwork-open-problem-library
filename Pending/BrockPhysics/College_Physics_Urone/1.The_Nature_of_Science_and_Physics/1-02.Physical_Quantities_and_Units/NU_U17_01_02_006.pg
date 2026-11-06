@@ -16,36 +16,31 @@
 ## Problem('006')
 ## KEYWORDS('units', 'conversion')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl',  'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$feet = random(4,6);
+$inches = random(1,11);
+$h = $feet + 12*$inches; 
+$H = Compute($h/39.37);
 
-$feet = random(4,6,1);
-$inches = random(1,11,1);
+BEGIN_PGML
 
-$E = ($feet*12+$inches)/39.37;
+What is the height in [` \textrm{meters}`] of a person who is [`[$feet] \, \textrm{ft}`] [`[$inches] \, \textrm{in}`] tall? (Assume that [`1 \, \textrm{meter}`] equals [`39.37 \, \textrm{in}`].)
 
-BEGIN_TEXT 
-$PAR
-What is the height in \( \textrm{meters}\) of a person who is \($feet \, \textrm{ft}\) \($inches \, \textrm{in}\) tall? (Assume that \(1 \, \textrm{meter}\) equals \(39.37 \, \textrm{in}\).)
+    [_]{$H}  [`\textrm{m}`]
 
-$PAR
-\{ans_rule(40)\}  \(\textrm{m}\)
+END_PGML
 
-END_TEXT
 
-ANS(num_cmp("$E"));
+
+BEGIN_PGML_SOLUTION
+First, recall that 1 foot is 12 inches, so [$feet] feet is [$feet*4] inches so the total height in inches is [$h].  
+[```
+[$h]\;\textrm{in} \cdot 
+\frac{1\;\textrm{m}}{39.37 \;\textrm{in}} = [$H]\;\textrm{m}
+```]
+END_PGML_SOLUTION
 
 ENDDOCUMENT()

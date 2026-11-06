@@ -16,43 +16,31 @@
 ## KEYWORDS('acceleration', 'speed')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl",
-                "answerHints.pl"
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$time         = random(2, 3, 0.01);
+$acceleration = random(4, 6, 0.01);
 
-$time = random(2,3,0.01);
-$acceleration = random(4,6,0.01);
+$A1 = Compute($time * $acceleration);
 
-$A1 = ($time)*($acceleration);
+BEGIN_PGML
+An Olympic-class sprinter starts a race with an acceleration of [`[$acceleration] \, \textrm{m/s}^2`]. What is her speed [`[$time] \, \textrm{s}`] later? 
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-An Olympic-class sprinter starts a race with an acceleration of \($acceleration \, \textrm{m/s}^2\). What is her speed \($time \, \textrm{s}\) later? 
-$PAR
+[_]{$A1} [`\textrm{m/s}`]
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
+END_PGML
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 At the beginning of the race, the runner had an initial velocity of zero. The acceleration given shows how much she increases her speed by every second she is running.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+For this use 
+[```
+v = at = \left([$acceleration]\;\textrm{m/s}^2\right)([$time]\;\textrm{s}) =
+[$A1]\;\textrm{m/s}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

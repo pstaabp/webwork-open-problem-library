@@ -17,57 +17,58 @@
 ## KEYWORDS('gravity', 'acceleration', 'velocity', 'distance')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$h = 250;
+$t = Compute(sqrt(2*$h/9.8));
+$ts = Compute(250/335);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$A1 = Compute(sqrt(2*9.8*$h));
+$A2 = Compute($t-$ts -0.3);
 
-$A1 = 70;
-$A2 = 6.1;
+BEGIN_PGML
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-There is a \(250 \, \(\textrm{m}\) high cliff at Half Dome in Yosemite National Park in California. Suppose a boulder breaks loose from the top of this cliff.
-
-$PAR
+There is a [`250 \, \textrm{m}`] high cliff at Half Dome in Yosemite National Park in California. Suppose a boulder breaks loose from the top of this cliff.
 
 a) How fast will it be going when it strikes the ground?
-$PAR
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
+    [_]{$A1} [`\textrm{m/s}`]
 
-$PAR
-END_TEXT
+b) Assuming a reaction time of [`0.300 \, \textrm{s}`], how long will a tourist at the bottom have to get out of the way after hearing the sound of the rock breaking loose (neglecting the height of the tourist, which would become negligible anyway if hit)? The speed of sound is [`335 \, \textrm{m/s}`] on this day.
 
-ANS(num_cmp("$A1"));
+    [_]{$A2} [`\textrm{s}`]
 
-BEGIN_TEXT
-b) Assuming a reaction time of \(0.300 \, \(\textrm{s}\), how long will a tourist at the bottom have to get out of the way after hearing the sound of the rock breaking loose (neglecting the height of the tourist, which would become negligible anyway if hit)? The speed of sound is \(335 \, \(\textrm{m/s}\) on this day.
-$PAR
+END_PGML
 
-\{ans_rule(40)\} \(\textrm{s}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A2"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-$PAR
+
 Make sure to take into account the time it takes for the sound of the rock breaking to reach the tourist.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
 
-ENDDOCUMENT()
+
+BEGIN_PGML_SOLUTION
+a) Use the kinematic equation [`v^2 = v_0^2 + 2ad`] where [`a=g=9.8\;\textrm{m/s}^2`] and [`v_0=0`], and solve for [`v`]
+    [```
+    v = \sqrt{2\cdot(9.8\;\textrm{m/s}^2)([$h]\;\textrm{m})} = [$A1]\;\textrm{m/s}
+    ```]
+
+b) For this part, we need to first find the time it takes the boulder to hit the ground. We use the position equation [`y =y_0 + v_0 t -\frac{1}{2} gt^2`] and we use [`y_0=0`], [`v_0=0`] and solve for [`t`]
+    [```
+    t = \sqrt{\frac{2y}{g}} = \sqrt{\frac{2\cdot [$h]\;\textrm{m}}{9.8\;\textrm{m/s}^2}} 
+    = [$t]\;\textrm{s}
+    ```]
+
+    Next, determine the time it takes for the sound to travel to the bottom of the cliff:
+    [```
+    t_1 = \frac{h}{v_{sound}} = \frac{[$h]\;\textrm{m}}{335\;\textrm{m/s}} = [$ts]\;\textrm{s}
+    ```]
+
+    The time a tourist will have is the travel time minus the time the sound travels minus the reaction time or 
+    [```
+    t_{\text{tourist}} = t - t_1 - 0.300\;\textrm{s} = [$A2]\;\textrm{s}
+    ```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

@@ -16,50 +16,44 @@
 ## Problem('009')
 ## KEYWORDS('units', 'uncertainty')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$uncertainty = random(1.5, 2.5, 0.5);
+$speed       = random(85,  95);
+$speed_2     = random(55,  65);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$E      = Compute(($uncertainty / $speed) * 100);
+$margin = ($E / 100) * $speed_2;
+$F      = $speed_2 - $margin;
+$G      = $speed_2 + $margin;
 
-$uncertainty = random(1.5,2.5,0.5);
-$speed = random(85,95,1);
-$speed_2 = random(55,65,1);
+BEGIN_PGML
 
-$E = ($uncertainty/$speed)*100;
-$margin = ($E/100)*$speed_2;
-$F = $speed_2-$margin;
-$G = $speed_2+$margin;
+a) If your speedometer has an uncertainty of [`[$uncertainty] \, \textrm{km/h}`] at a speed of [`[$speed] \, \textrm{km/h}`], what is the percent uncertainty?
 
-BEGIN_TEXT 
-$PAR
-a) If your speedometer has an uncertainty of \($uncertainty \, \textrm{km/h}\) at a speed of \($speed \, \textrm{km/h}\), what is the percent uncertainty?
+    [_]{$E}  [`\textrm{%}`]
 
-$PAR
-\{ans_rule(40)\}  \(\textrm{%}\)
+b) If it has the same percent uncertainty when it reads [`[$speed_2] \, \textrm{km/h}`], what is the range of speeds you could be going?
 
-$PAR
-b) If it has the same percent uncertainty when it reads \($speed_2 \, \textrm{km/h}\), what is the range of speeds you could be going?
+    From [_]{$F}  [`\textrm{km/h}`] to [_]{$G}  [`\textrm{km/h}`]
 
-$PAR
-From \{ans_rule(10)\}  \(\textrm{km/h}\) to \{ans_rule(10)\}  \(\textrm{km/h}\)
+END_PGML
 
-END_TEXT
+BEGIN_PGML_SOLUTION
+a) The uncertainty in percent is 
+[```
+    \frac{[$uncertainty]}{[$speed]}\cdot 100% = [$E]%
+    ```]
 
-ANS(num_cmp("$E"));
+b) The uncertainty is [$E]% of [$speed_2] [`\textrm{km/h}`] or
 
-ANS(num_cmp("$F"));
+    [``` \frac{[$E]}{100}\cdot [$speed_2] = [$margin]```]
 
-ANS(num_cmp("$G"));
+    Therefore the range is 
+    [``` [$speed_2]-[$margin]=[$F]\frac{\textrm{km}}{\textrm{h}}
+    \quad{\text{to}}\quad[$speed_2]+[$margin]=[$G]\frac{\textrm{km}}{\textrm{h}}
+    ```]
+END_PGML_SOLUTION
 
-ENDDOCUMENT()
+ENDDOCUMENT();

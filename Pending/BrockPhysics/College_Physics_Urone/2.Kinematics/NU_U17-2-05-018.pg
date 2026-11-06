@@ -17,58 +17,44 @@
 ## KEYWORDS('acceleration','distance','velocity')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl",
-                "answerHints.pl"
-);
-
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
-
-$V = random(140,150,1);
-$T = random(4.41,4.49,0.01);
-
-$a = $V/$T;
-$v = sqrt($V**2+2*$a*402);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
 
-BEGIN_TEXT
+$V = random(140,  150);
+$T = random(4.41, 4.49, 0.01);
 
-A dragster can reach a top speed of \($V \, \(\textrm{m/s}\) in only \($T \, \(\textrm{s}\).
-$PAR
+$a = Compute($V / $T);
+$v = sqrt($V**2 + 2 * $a * 402);
+
+BEGIN_PGML
+A dragster can reach a top speed of [`[$V] \, \textrm{m/s}`] in only [`[$T] \, \textrm{s}`].
+
 a) Calculate the average acceleration for such a dragster.
-$PAR
-\{ans_rule(40)\} \(\textrm{m/s}^2\)
 
-$PAR
-END_TEXT
+    [_]{$a} [`\textrm{m/s}^2`]
 
-ANS(num_cmp("$a"));
+b) Find the final velocity of this dragster starting from rest and accelerating at the rate found in (a) for [`402 \, \textrm{m}`] (a quarter mile) without using any information on time. Assume a constant acceleration. Note this is not valid for a dragster, which would reach a terminal speed in actuality.
 
-BEGIN_TEXT
+    [_]{$v} [`\textrm{m/s}`] 
 
-b) Find the final velocity of this dragster starting from rest and accelerating at the rate found in (a) for \(402 \, \(\textrm{m}\) (a quarter mile) without using any information on time. Assume a constant acceleration. Note this is not valid for a dragster, which would reach a terminal speed in actuality.
-$PAR
-\{ans_rule(40)\} \(\textrm{m/s}\) 
+END_PGML
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$v"));
-
-
-BEGIN_HINT
-$PAR
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+a) For this we use [`v= at`] and solve for [`a`] or 
+    [```
+    a = \frac{v}{t} = \frac{[$V]\;\textrm{m/s}}{[$T]\;\textrm{s}} = [$a] \;\textrm{m/s}^2
+    ```]
 
-ENDDOCUMENT()
+b) For this we use [`v^2 = v_0^2 + 2ad`] with [`v_0=[$V]\;\textrm{m/s}`] and solve for [`v`]:
+[```
+    v = \sqrt{v_0^2 + 2ad} = \sqrt{([$V]\;\textrm{m/s})^2 + 2\cdot ([$a]\;\textrm{m/s}^2)(402\;\textrm{m})}
+    = [$v]\;\textrm{m/s}
+```]
+
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

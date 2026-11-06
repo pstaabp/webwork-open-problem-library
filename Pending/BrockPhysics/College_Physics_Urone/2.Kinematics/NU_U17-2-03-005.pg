@@ -17,41 +17,35 @@
 ## KEYWORDS('speed', 'displacement')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-               "answerHints.pl",
-                "BrockPhysicsMacros.pl"
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$t  = 13 * 60**2 + 4 * 60 + 58;
+$d  = 1633.8;
+$A1 = Compute(1000 * $d / $t);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+BEGIN_PGML
 
-$A1 = 34.6893711;
+On May 26, 1934, a streamlined, stainless steel diesel train called the Zephyr set the world's nonstop long-distance speed record for trains. Its run from Denver to Chicago took [`13`] hours, [`4`] minutes, [`58`] seconds, and was witnessed by more than a million people along the route. The total distance traveled was [`[$d]\, \textrm{km}`]. What was its average speed in m/s?
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-On May 26, 1934, a streamlined, stainless steel diesel train called the Zephyr set the world's nonstop long-distance speed record for trains. Its run from Denver to Chicago took \(13\) hours, \(4\) minutes, \(58\) seconds, and was witnessed by more than a million people along the route. The total distance traveled was \(1633.8\, \textrm{km}\). What was its average speed in m/s?
+    [_]{$A1} [`\textrm{m/s}`]
 
-$PAR
-\{ans_rule(40)\} \(\textrm{m/s}\)
+END_PGML
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Remember to convert the time to seconds.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+First, convert the time to seconds with 
 
-ENDDOCUMENT()
+[```
+t = (13 \cdot 60^2 + 4 \cdot 60 + 58) \; \textrm{s}
+```]
+Then find the average speed.
+[```
+\text{speed} = \frac{d}{t} = \frac{1633.8\, \textrm{km}}{[$t]\;\textrm{s}} \cdot
+\frac{1000\;\textrm{m}}{1\;\textrm{km}} = [$A1]\;\textrm{m/s}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

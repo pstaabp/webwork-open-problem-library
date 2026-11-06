@@ -17,70 +17,64 @@
 ## KEYWORDS('gravity', 'acceleration', 'velocity', 'distance')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$d = random(50, 100, 0.1);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$A1 = Compute(4.9);
+$A2 = Compute(sqrt(2 * 9.8 * $d));
+$A3 = Compute(($d) - (1 / 2) * (9.8) * (((sqrt((2) * ($d) / (9.8))) - 1)**(2)));
+$A3 = Compute($d - 9.8 / 2 * (sqrt(2 * $d / 9.8) - 1)**2);
 
-$d = random(50,100,0.1);
+BEGIN_PGML
 
-$A1 = 4.9;
-$A2 = sqrt((2)*(9.8)*($d));
-$A3 = ($d)-(1/2)*(9.8)*(((sqrt((2)*($d)/(9.8)))-1)**(2));
-
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-An object is dropped from a height of \($d \, \(\textrm{m}\) above ground level.
-
-$PAR
+An object is dropped from a height of [`[$d] \, \textrm{m}`] above ground level.
 
 a) Determine the distance traveled during the first second.
-$PAR
 
-\{ans_rule(40)\} \(\textrm{m}\)
+    [_]{$A1} [`\textrm{m}`]
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_TEXT
 b) Determine the final velocity at which the object hits the ground.
-$PAR
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
+    [_]{$A2} [`\textrm{m/s}`]
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A2"));
-
-BEGIN_TEXT
 c) Determine the distance traveled during the last second of motion before hitting the ground.
 
-$PAR
+    [_]{$A3} [`\textrm{m}`]
 
-\{ans_rule(40)\} \(\textrm{m}\)
+END_PGML
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A3"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+$t1 = Compute(sqrt(2 * $d / 9.8));
+$t2 = $t1 - 1;
+$y1 = Compute(0.5 * 9.8 * $t2**2);
 
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+a) Use the position equation [`y = y_0 + v_0 t + \frac{1}{2} gt^2`] with [`y_0=0`], [`v_0=0`] and take down to be positive, then 
+    [```
+    y = \frac{1}{2}\left(9.8\;\textrm{m/s}^2\right)(1\;\textrm{s})^2 = 4.9\;\textrm{m}
+    ```]
+
+b) Use the kinematic equation [`v^2 = v_0^2 + 2ad`] with [`v_0=0`], [`a=g=9.8\;\textrm{m/s}^2`] and solve for [`v`]:
+    [```
+    v = \sqrt{2\cdot(9.8\;\textrm{m/s}^2)([$d]\;\textrm{m})} = [$A2]\;\textrm{m/s}
+    ```]
+
+c) First, we need to know the total time it takes for the object to fall.  This is done with the equation in a), except solve for [`t`] or 
+[```
+t = \sqrt{\frac{2y}{g}} = \sqrt{\frac{2\cdot([$d]\;\textrm{m})}{9.8\;\textrm{m/s}^2}} =
+[$t1]\;\textrm{s}
+```] and then find the position at [`[$t2]\;\textrm{s}`] or 
+[```
+y = \frac{1}{2}\left(9.8\;\textrm{m/s}^2\right)([$t2]\;\textrm{s})^2 = [$y1]\;\textrm{m}
+```]
+The difference between this and the total distance fallen is 
+[```
+[$d]\;\textrm{m}-[$y1]\;\textrm{m} = [$A3]\;\textrm{m}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

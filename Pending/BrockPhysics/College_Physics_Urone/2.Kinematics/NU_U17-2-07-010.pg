@@ -17,55 +17,45 @@
 ## KEYWORDS('gravity', 'acceleration', 'velocity', 'distance')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$d = random(2.3,2.8,0.1);
+$A1 = Compute(sqrt(2*9.8*$d));
+$A2 = Compute(2*$A1/9.8);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
 
-$A1 = 7;
-$A2 = 5/7;
+BEGIN_PGML
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-A kangaroo can jump over an object \(2.50 \, \(\textrm{m}\) high.
-
-$PAR
+A kangaroo can jump over an object [`[$d] \, \textrm{m}`] high.
 
 a) Calculate its vertical speed when it leaves the ground.
-$PAR
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
+    [_]{$A1} [`\textrm{m/s}`]
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_TEXT
 b) How long is it in the air?
-$PAR
 
-\{ans_rule(40)\} \(\textrm{s}\)
+    [_]{$A2} [`\textrm{s}`]
 
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A2"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+a) We use the kinematic equation [`v^2 = v_0^2 + 2ad`] with [`a=g=9.8\;\textrm{m/s}^2`] and [`v=0`] or 
+    [```
+    v = \sqrt{2ad} = \sqrt{2 \cdot(9.8\;\textrm{m/s}^2)}([$d]\;\textrm{s}) = [$A1]\;\textrm{m/s}
+    ```]
 
-ENDDOCUMENT()
+b) The amount of time in the air can be calculated with the position equation [`y = y_0 + v_0 t -\frac{1}{2} gt^2`] with [`y_0=0`], [`y=0`] (it returns back to the ground) and [`v_0 = [$A1]\;\textrm{m/s}`] or 
+[```
+0 = 0 + ([$A1]\;\textrm{m/s})t - \frac{1}{2} \left(9.8\;\textrm{m/s}^2\right)t^2 
+```]
+and solve for [`t`].  One solution is [`t=0`] and the other is 
+[```
+t = \frac{2\cdot([$A1]\;\textrm{m/s})}{9.8\;\textrm{m/s}^2} = [$A2]\;\textrm{s}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

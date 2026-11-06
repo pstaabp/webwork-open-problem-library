@@ -17,59 +17,50 @@
 ## KEYWORDS('acceleration', 'velocity', 'uniform', 'motion')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl",
-                "answerHints.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$accel    = random(0.04, 0.05, 0.0001);
+$accel2   = random(0.05, 0.06, 0.001);
+$time     = random(5,    9,    1);
+$velocity = random(3,    5,    0.01);
+$A1       = Compute($velocity + $accel * $time * 60);
+$A2       = Compute($A1 / $accel2);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+BEGIN_PGML
 
-$accel = random(0.04,0.05,0.0001);
-$accel2 = random(0.05,0.06,0.001);
-$time = random(5,9,1);
-$velocity = random(3,5,0.01);
-$A1 = ($velocity)+($accel)*($time)*(60);
-$A2 = ($A1)/($accel2);
-
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
 Freight trains can produce only relatively small accelerations and decelerations.
-$PAR
 
-a) What is the final velocity of a freight train that accelerates at a rate of \($accel \, \(\textrm{m/s}^2\) for \($time \, \(\textrm{min}\), starting with an initial velocity of \($velocity \, \(\textrm{m/s}\)?  
-$PAR
+a) What is the final velocity of a freight train that accelerates at a rate of [`[$accel] \, \textrm{m/s}^2`] for [`[$time] \, \textrm{min}`], starting with an initial velocity of [`[$velocity] \, \textrm{m/s}`]?  
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
+    [_]{$A1} [`\textrm{m/s}`]
 
-$PAR
-END_TEXT
+b)  If the train can slow down at a rate of [`[$accel2] \, \textrm{m/s}^2`], how long will it take to come to a stop from this velocity?
 
-ANS(num_cmp("$A1"));
+    [_]{$A2} [`\textrm{s}`]
 
-BEGIN_TEXT
-b)  If the train can slow down at a rate of \($accel2 \, \(\textrm{m/s}^2\), how long will it take to come to a stop from this velocity?
+END_PGML
 
-$PAR
-\{ans_rule(40)\} \(\textrm{s}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A2"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+Under constant acceleration, [`a`] an object can go from velocity [`v_0`] to [`v_1`] in time [`t`] with [`a = (v_0-v_1)/t`].
 
-ENDDOCUMENT()
+a) Solving for [`v_1`]
+[```
+\begin{aligned}
+v_1 = v_0 + a t & = [$velocity]\;\textrm{m/s} + \left([$accel]\;\textrm{m/s}^2\right) ([$time]\;\textrm{min}) \\
+& = [$velocity]\;\textrm{m/s} + \left([$accel]\;\textrm{m/s}^2\right) ([$time]\;\textrm{min})\cdot \frac{60\;\text{s}}{1\;\text{min}}  \\
+& = [$A1]\;\textrm{m/s} 
+\end{aligned}
+```]
+
+b) Using the same equation with [`v_0=0`] 
+[```
+t = \frac{v_1}{a} = \frac{[$A1]\;\textrm{m/s}}{[$accel2]\;\textrm{m/s}^2} 
+= [$A2] \; \textrm{s}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

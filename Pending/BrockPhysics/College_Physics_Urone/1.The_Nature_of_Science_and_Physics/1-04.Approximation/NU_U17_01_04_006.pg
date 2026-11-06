@@ -16,42 +16,31 @@
 ## Problem('004')
 ## KEYWORDS('units', 'conversion')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$E = Compute(1 / 1000);
+$F = Compute(1 / 1000);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+BEGIN_PGML
 
-$E = 1/1000;
-$F = 1/1000;
+a) What fraction of Earth's diameter is the greatest ocean depth? Assume the Earth's diameter is [`10^7 \, \textrm{m}`] and the greatest ocean depth is [`10^4\, \textrm{m}`].
 
-BEGIN_TEXT
-$PAR
-a) What fraction of Earth's diameter is the greatest ocean depth? Assume the Earth's diameter is \(10^7 \, \textrm{m}\) and the greatest ocean depth is \(10^4\, \textrm{m}\).
+    [_]{$E}
 
-$PAR
-\{ans_rule(40)\}
+b) What fraction of Earth's diameter is the greatest mountain height? Assume the greatest mountain height is [`10^4\, \textrm{m}`].
 
-$PAR
-b) What fraction of Earth's diameter is the greatest mountain height? Assume the greatest mountain height is \(10^4\, \textrm{m}\).
+    [_]{$F}
 
-$PAR
-\{ans_rule(40)\}
+END_PGML
 
-END_TEXT
+BEGIN_PGML_SOLUTION
+a) The fraction is 
+[``` \frac{10^7\;\textrm{m}}{10^4\;\textrm{m}} = [$E] ```]
 
-ANS(num_cmp("$E"));
+b) The fraction is 
+[``` \frac{10^7\;\textrm{m}}{10^4\;\textrm{m}} = [$E] ```]
+b) 
+END_PGML_SOLUTION
 
-ANS(num_cmp("$F"));
-
-ENDDOCUMENT()
+ENDDOCUMENT();

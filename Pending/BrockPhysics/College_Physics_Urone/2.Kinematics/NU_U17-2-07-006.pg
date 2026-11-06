@@ -17,73 +17,70 @@
 ## KEYWORDS('acceleration', 'velocity', 'distance', 'gravity')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$v = random(3,   5, 0.01);
+$d = random(1.5, 2, 0.01);
 
-$v = random(3,5,0.01);
-$d = random(1.5,2,0.01);
+$A1 = (($v) + (sqrt((($v)**(2)) + (2) * (9.8) * ($d)))) / (9.8);
+$A2 = (($v)**(2)) / ((2) * (9.8));
+$A3 = sqrt((($v)**(2)) + (2) * (9.8) * ($d));
+$A1 = Compute(($v + sqrt($v**2+2*9.8*$d))/9.8);
+$A2 = Compute($v**2/(2*9.8));
+$A3 = Compute(sqrt($v**2+2*9.8*$d));
 
-$A1 = (($v)+(sqrt((($v)**(2))+(2)*(9.8)*($d))))/(9.8);
-$A2 = (($v)**(2))/((2)*(9.8));
-$A3 = sqrt((($v)**(2))+(2)*(9.8)*($d));
+BEGIN_PGML
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-A swimmer bounces straight up from a diving board and falls feet first into a pool. She starts with a velocity of \($v \, \(\textrm{m/s}\), and her takeoff point is \($d \, \(\textrm{m}\) above the pool. 
-
-$PAR
+A swimmer bounces straight up from a diving board and falls feet first into a pool. She starts with a velocity of [`[$v] \, \textrm{m/s}`], and her takeoff point is [`[$d] \, \textrm{m}`] above the pool. 
 
 a) How long are her feet in the air? 
-$PAR
 
-\{ans_rule(40)\} \(\textrm{s}\)
+    [_]{$A1} [`\textrm{s}`]
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_TEXT
 b) What is her highest point above the board?
-$PAR
 
-\{ans_rule(40)\} \(\textrm{m}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A2"));
-
-BEGIN_TEXT
+    [_]{$A2} [`\textrm{m}`]
 c) What is the magnitude of her velocity when her feet hit the water?
 
-$PAR
+    [_]{$A3} [`\textrm{m/s}`]
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
+END_PGML
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A3"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Notice that the height of the swimmer's feet can be modelled by a quadratic function with height as a function of time.
-$PAR
+
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+a) We take the upward as positive and use [`y = y_0 + v_0 t + \frac{1}{2}at^2`] with [`y_0=[$d]\;\textrm{m}`], 
+[`v_0 = [$v]\;\textrm{m/s}`] because she starts upward. 
 
-ENDDOCUMENT()
+    [```
+    0 = [$d]\;\textrm{m} +[$v]\;\textrm{m/s}t - \frac{1}{2}(9.8\;\textrm{m/s}^2)t^2 = [$A1]\;\textrm{m}
+    ```]
+    and solve for [`t`] using the quadratic formula or 
+    [```
+    \begin{aligned}
+    t & = \frac{-[$v]\;\textrm{m/s} \pm \sqrt{([$v]\;\textrm{m/s})^2 - 4(-9.8\;\textrm{m/s}^2/2)([$d]\;\textrm{m})}}{2(-9.8\;\textrm{m/s}^2)/2} \\
+    t & = [@ Round($v/9.8,4) @]\;\textrm{s} 
+        \pm [@ Round(sqrt([$v]**2 + 2*9.8*[$d])/9.8, 4) @] \;\textrm{s}
+        = [@Round($v/9.8-sqrt([$v]**2 + 2*9.8*[$d])/9.8,4)@], [$A1]\;\textrm{s} 
+    \end{aligned}
+    ```]
+    and take the positive value. 
+
+b) The easier way to solve this is with the kinematic equation [`v^2 = v_0^2 + 2ad`], where [`v=0`] at the top of the jump and [`a = -g =-9.8\;\textrm{m/s}^2`] and solve for [`d`] or
+    
+    [```
+    d = -\frac{v_0^2}{2(-9.8\;\textrm{m/s}^2)} = -\frac{([$v]\;\textrm{m/s})^2}{2(-9.8\;\textrm{m/s}^2)} = [$A2]\;\textrm{m}
+    ```]
+
+c) Use the same equation [`v^2 = v_0^2 + 2ad`] with [`d=-[$d]\;\textrm{m}`] where the sign is because the water is below the board.   Solve for [`v`]
+
+[```
+v = \sqrt{([$v]\;\textrm{m/s})^2+ 2(-9.8\;\textrm{m/s}^2)(-[$d]\;\textrm{m}) } = [$A3]\;\textrm{m/s}
+```]
+END_PGML_SOLUTION
+ENDDOCUMENT();

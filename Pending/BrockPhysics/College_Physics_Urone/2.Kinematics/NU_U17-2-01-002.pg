@@ -16,75 +16,40 @@
 ## KEYWORDS('displacement', 'distance')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl",
-                "answerHints.pl",
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
 
 $a = 5;
 $b = 5;
 $c = -5;
 
-BEGIN_TEXT
+BEGIN_PGML
 
-\{ image( "NU_U17-2-01.png", width=>400, height=>400,  
-tex_size=>700, extra_html_tags=>'alt="Paths."' ) \}
+>>[!Paths!]{'NU_U17-2-01.png'}{400}<<
 
-$PAR
-
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-
-$PAR
 Find the following for path B:
 
-$PAR
+a) The distance traveled. [_]{$a}[`\;\textrm{m}`]
 
-a) The distance traveled.
-$PAR
+b) The magnitude of the displacement from start to finish. [_]{$b}[`\;\textrm{m}`]
 
-\{ans_rule(40)\} \(\textrm{m}\)
-$PAR
-END_TEXT
+c) The displacement from start to finish. [_]{$c}[`\;\textrm{m}`]
+END_PGML
 
-ANS(num_cmp("$a"));
-
-BEGIN_TEXT
-b) The magnitude of the displacement from start to finish.
-$PAR
-
-\{ans_rule(40)\} \(\textrm{m}\)
-$PAR
-END_TEXT
-
-ANS(num_cmp("$b"));
-
-BEGIN_TEXT
-c) The displacement from start to finish.
-$PAR
-\{ans_rule(40)\} \(\textrm{m}\)
-$PAR
-END_TEXT
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 a) Remember that distance is a scalar, and therefore has no sign.
-$PAR
+
 b) Although displacement is a vector, and therefore has a sign, the magnitude of the displacement is a scalar, and therefore is either positive or zero.
-$PAR
+
 c) Remember that displacement is a vector, and therefore has a sign.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+a) The total distance travelled is [`5\;\textrm{m}`]
 
-ANS(num_cmp("$c"));
+b) The magnitude of the displaement is the same as the distance travelled or [`5\;\textrm{m}`]
 
-ENDDOCUMENT()
+c) The displacement from start to finish is the difference of locations and since the arrow goes to the left or [`-5\;\textrm{m}`]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

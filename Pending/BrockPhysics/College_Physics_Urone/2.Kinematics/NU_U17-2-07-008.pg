@@ -17,44 +17,42 @@
 ## KEYWORDS('acceleration', 'velocity', 'distance', 'uniform', 'gravity')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$v  = random(10, 12,  0.01);
+$d  = random(2,  2.5, 0.01);
+$A1 = ((-$v) - (sqrt((($v)**(2)) + (2) * (9.8) * ($d - 2)))) / (-9.8);
+$A1 = Compute(($v+sqrt($v**2+2*9.8*($d-2)))/9.8);
+BEGIN_PGML
+A very strong, but inept, shot putter puts the shot straight up vertically with an initial velocity of [`[$v] \, \textrm{m/s}`]. How long does he have to get out of the way if the shot was released at a height of [`[$d] \, \textrm{m}`], and he is [`2 \, \textrm{m}`] tall?
 
-$v = random(10,12,0.01);
-$d = random(2,2.5,0.01);
-$A1 = ((-$v)-(sqrt((($v)**(2))+(2)*(9.8)*($d-2))))/(-9.8);
+    [_]{$A1} [`\textrm{s}`]
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-A very strong, but inept, shot putter puts the shot straight up vertically with an initial velocity of \($v \, \(\textrm{m/s}\). How long does he have to get out of the way if the shot was released at a height of \($d \, \(\textrm{m}\), and he is \(2 \, \(\textrm{m}\) tall?
+END_PGML
 
-$PAR
-
-\{ans_rule(40)\} \(\textrm{s}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Notice that the height of the shot can be modeled by a quadratic function with height as a function of time.
-$PAR
+
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+We will use [`y = y_0 + v_0 t -\frac{1}{2} gt^2`] and solve for [`t`]:
+[```
+\begin{aligned}
+2\;\textrm{m} & = [$d]\;\textrm{m} + ([$v]\;\textrm{m/s})t - \frac{1}{2} (9.8\;\textrm{m/s}^2)t^2\\
+0 & = [$d-2]\;\textrm{m} + ([$v]\;\textrm{m/s})t - \frac{1}{2} (9.8\;\textrm{m/s}^2)t^2
+\end{aligned}
+```]
+and use the quadratic formula and to solve for [`t`]
+[```
+\begin{aligned}
+t & = \frac{-[$v]\;\textrm{m/s} \pm \sqrt{([$v]\;\textrm{m/s})^2- 4(-1/2)(9.8\;\textrm{m/s}^2)([$d-2]\;\textrm{m})}}{2(9.8 \;\textrm{m/s})/2} \\
+& = [@ Round($v/9.8,4)@] \;\textrm{s} \pm [@ Round(sqrt($v**2+2*9.8*($d-2))/9.8,4) @]\;\textrm{s}
+\end{aligned}
+```]
+and taking the positive value or [`t = [$A1]\;\textrm{s}`].
+END_PGML_SOLUTION
 
-ENDDOCUMENT()
+ENDDOCUMENT();

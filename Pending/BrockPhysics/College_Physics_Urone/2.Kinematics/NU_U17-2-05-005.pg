@@ -17,58 +17,44 @@
 ## KEYWORDS('acceleration', 'displacement', 'velocity')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl",
-                "answerHints.pl"
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$time         = random(10, 14, 0.1);
+$acceleration = random(2,  3,  0.01);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$A1 = Compute(0.5 * $acceleration * $time**2);
+$A2 = Compute($time * $acceleration);
 
-$time = random(10,14,0.1);
-$acceleration = random(2,3,0.01);
+BEGIN_PGML
 
-$A1 = (0.5)*($acceleration)*($time)**(2);
-$A2 = ($time)*($acceleration);
+While entering a freeway, a car accelerates from rest at a rate of [`[$acceleration]\, \textrm{m/s}^2`] for [`[$time] \, \textrm{s}`]. To help with this question, draw a sketch of the situation and list the knowns in this problem. 
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-While entering a freeway, a car accelerates from rest at a rate of \($acceleration\, \(\textrm{m/s}^2\) for \($time \, \(\textrm{s}\). To help with this question, draw a sketch of the situation and list the knowns in this problem. 
+a) How far does the car travel in those [`[$time] \, \textrm{s}`]?
 
-$PAR
+    [_]{$A1} [`\textrm{m}`]
 
-a) How far does the car travel in those \($time \, \(\textrm{s}\)?
-$PAR
-
-\{ans_rule(40)\} \(\textrm{m}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_TEXT
 b) What is the car's final velocity?
-$PAR
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
+    [_]{$A2} [`\textrm{m/s}`]
 
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A2"));
-BEGIN_HINT
+BEGIN_PGML_HINT
 How do the units of each piece of given information relate to each other?
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+a) Use the equation [`d = \frac{1}{2} a t^2`] or
+    [```
+    d = \frac{1}{2} \cdot\left([$acceleration]\;\textrm{m/s}^2\right) \cdot 
+    \left([$time]\;\textrm{s}\right)^2 = [$A1]\;\textrm{m}
+    ```]
+
+b) The velocity can be found with [`v_f-v_i = a t`] and solving for [`v_f`]
+[```
+v_f = v_i + at = 0\;\textrm{m/s} + [$acceleration]\;\textrm{m/s}^2 \cdot
+([$time]\;\textrm{s}) = [$A2]\;\textrm{m/s}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

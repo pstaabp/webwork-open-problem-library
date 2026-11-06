@@ -17,57 +17,48 @@
 ## KEYWORDS('gravity', 'acceleration', 'velocity', 'distance')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$t = random(1, 2, 0.01);
+$d = random(100,150,5);
 
-$t = random(1,2,0.01);
+$A1 = Compute($d-9.8*$t**2/2);
+$t1 = Compute(sqrt(2*$d/9.8));
+$A2 = $t1-$t;
 
-$A1 = 105-((1/2)*(9.8)*(($t)**(2)));
-$A2 = sqrt((2)*(105)/(9.8))-$t;
+BEGIN_PGML
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-Standing at the base of one of the cliffs of Mt. Arapiles in Victoria, Australia, a hiker hears a rock break loose from a height of \(105 \, \(\textrm{m}\). He can't see the rock right away but then does, \($t \, \(\textrm{s}\) later.
-
-$PAR
+Standing at the base of one of the cliffs of Mt. Arapiles in Victoria, Australia, a hiker hears a rock break loose from a height of [`[$d] \, \textrm{m}`]. He can't see the rock right away but then does, [`[$t] \, \textrm{s}`] later.
 
 a) How far above the hiker is the rock when he can see it?
-$PAR
 
-\{ans_rule(40)\} \(\textrm{m}\)
+    [_]{$A1} [`\textrm{m}`]
 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_TEXT
 b) How much time does he have to move before the rock hits his head?
-$PAR
 
-\{ans_rule(40)\} \(\textrm{s}\)
+    [_]{$A2} [`\textrm{s}`]
 
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A2"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+a) The rock follow the position equation [`y = y_0 + v_0t - \frac{1}{2} gt^2`], where [`y_0 = [$d]\;\textrm{m}`], [`v_0=0`] and [`t=[$t]\;\textrm{s}`] or
+[```
+y = [$d]\;\textrm{m} + 0 - \frac{1}{2} \left(9.8\;\textrm{m/s}^2\right)([$t]\;\textrm{s})^2 = [$A1]\;\textrm{m}
+```]
+b) The total time the rock is in the air can be found by solving the equation in a) for [`t`] when [`y=0`]
+[```
+0 = [$d]\;\textrm{m}-\frac{1}{2} \left(9.8\;\textrm{m/s}^2\right)t^2
+```]
+or
+[```
+t  = \frac{2\cdot([$d]\;\textrm{m})}{9.8\;\textrm{m/s}^2}= [$t1]\;\textrm{s}
+```]
+So the hiker has [`[$t]\;\textrm{s}-[$t1]\;\textrm{s} = [$A2]\;\textrm{s}`] to move. 
+END_PGML_SOLUTION
 
-ENDDOCUMENT()
+ENDDOCUMENT();

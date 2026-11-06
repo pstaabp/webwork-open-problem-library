@@ -17,58 +17,43 @@
 ## KEYWORDS('acceleration')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl",
-                "answerHints.pl"
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$speed = random(25, 30,  0.1);
+$time  = random(3,  4.5, 0.01);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$A1 = Compute($speed / $time);
+$A2 = Compute(0.5 * $speed * $time);
 
-$speed = random(25,30,0.1);
-$time = random(3,4.5,0.01);
+BEGIN_PGML
 
-$A1 = ($speed)/($time);
-$A2 = (0.5)*($speed)*($time);
-
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-A powerful motorcycle can accelerate from rest to \($speed \, \(\textrm{m/s}\) in only \($time \, \(\textrm{s}\).
-
-$PAR
+A powerful motorcycle can accelerate from rest to [`[$speed] \, \textrm{m/s}`] in only [`[$time] \, \textrm{s}`].
 
 a) What is its average acceleration?
-$PAR
-\{ans_rule(40)\} \(\textrm{m/s}^2\)
 
-$PAR
-END_TEXT
+    [_]{$A1} [`\textrm{m/s}^2`]
 
-ANS(num_cmp("$A1"));
-
-BEGIN_TEXT
 b) How far does it travel in that time?
-$PAR
 
-\{ans_rule(40)\} \(\textrm{m}\)
+    [_]{$A2} [`\textrm{m}`]
 
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A2"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Remember that acceleration is the change in velocity over time.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+a) In this case, we use
+[```
+a = \frac{v}{t}  = \frac{[$speed]\;\textrm{m/s}}{[$time]\;\textrm{s}} 
+= [$A1]\;\textrm{m/s}^2
+```]
+b) and since it starts at rest, then the displacement [`x`] is 
+[```
+x = \frac{1}{2} a t^2 = \frac{1}{2} \left([$A1]\;\textrm{m/s}^2\right)\cdot
+    \left([$time]\;\textrm{s}\right)^2 = [$A2] \; \textrm{m}
+```]
+END_PGML_SOLUTION
 
-ENDDOCUMENT()
+ENDDOCUMENT();

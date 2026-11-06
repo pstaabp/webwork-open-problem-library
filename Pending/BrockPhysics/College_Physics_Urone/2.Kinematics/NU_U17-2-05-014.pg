@@ -17,57 +17,42 @@
 ## KEYWORDS('collision', 'acceleration', 'velocity', 'distance')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl",
-                "answerHints.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$v  = random(6,   8,   0.01);
+$d  = random(0.3, 0.4, 0.01);
+$A1 = Compute(-$v**2/(2*$d));
+$A2 = Compute(2*$d/$v);
 
-$v = random(6,8,0.01);
-$d = random(0.3,0.4,0.01);
-$A1 = -(($v)**(2))/((2)*($d));
-$A2 = (2)*($d)/($v);
-
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-An unwary football player collides with a padded goalpost while running at a velocity of \($v \, \(\textrm{m/s}\) and comes to a full stop after compressing the padding and his body \($d \, \(\textrm{m}\).
-
-$PAR
+BEGIN_PGML
+An unwary football player collides with a padded goalpost while running at a velocity of [`[$v] \, \textrm{m/s}`] and comes to a full stop after compressing the padding and his body [`[$d] \, \textrm{m}`].
 
 a) What is his deceleration?
-$PAR
 
-\{ans_rule(40)\} \(\textrm{m/s}^2\)
-$PAR
-END_TEXT
+    [_]{$A1} [`\textrm{m/s}^2`]
 
-ANS(num_cmp("$A1"));
-
-BEGIN_TEXT
 b) How long does the collision last?
-$PAR
 
-\{ans_rule(40)\} \(\textrm{s}\)
+    [_]{$A2} [`\textrm{s}`]
 
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A2"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+a) Use the kinetic equation [`v^2 = v_0^2 + 2ad`] and solve for [`a`]
+[```
+a  = \frac{v^2-v_0^2}{2d} = \frac{0-([$v]\; \textrm{m/2})^2}{2 \cdot ([$d]\;\textrm{m})}
+= [$A1]\; \textrm{m/s}^2
+```]
+b) Use the kinetic equation [``d = \left(\frac{v_0 + v}{2}\right)t``] and solving for [`t`] is 
+[```
+t = \frac{2d}{v_0 + v} = \frac{2\cdot([$d]\;\textrm{m})}{[$v]\; \textrm{m/s} + 0}
+= [$A2]\; \textrm{s}
+```]
+END_PGML_SOLUTION
 
-ENDDOCUMENT()
+ENDDOCUMENT();

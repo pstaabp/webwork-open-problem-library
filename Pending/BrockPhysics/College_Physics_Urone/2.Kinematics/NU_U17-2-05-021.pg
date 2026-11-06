@@ -1,4 +1,4 @@
-##DESCRIPTION
+##DESCRIPTIO)N
 ## enter description
 ##ENDDESCRIPTION
 
@@ -17,59 +17,61 @@
 ## KEYWORDS('acceleration', 'velocity', 'distance')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl",
-                "answerHints.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$A1 = Compute(100 / (6.69 + 1.5));
+$A2 = Compute($A1 / 3);
+$A3 = Compute(200 / (16.3 + 1.5));
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+BEGIN_PGML
 
-$A1 = 100/(6.69+1.5);
-$A2 = 12.2/3;
-$A3 = 200/(16.3+1.5);
+a) A world record was set for the men's [`100 \, \textrm{m}`] dash in the 2008 Olympic Games in Beijing by Usain Bolt of Jamaica. Bolt “coasted” across the finish line with a time of [`9.69 \, \textrm{s}`]. If we assume that Bolt accelerated for [`3.00 \, \textrm{s}`] to reach his maximum speed, and maintained that speed for the rest of the race, calculate 
 
-BEGIN_TEXT
-<strong> If you don't solve this problem correctly in 3 tries, you can get a hint.</strong>
-$PAR
-a) A world record was set for the men's \(100 \, \(\textrm{m}\) dash in the 2008 Olympic Games in Beijing by Usain Bolt of Jamaica. Bolt “coasted” across the finish line with a time of \(9.69 \, \(\textrm{s}\). If we assume that Bolt accelerated for \(3.00 \, \(\textrm{s}\) to reach his maximum speed, and maintained that speed for the rest of the race, calculate his maximum speed and his acceleration.
-$PAR
+    - his maximum speed: [_]{$A1} [`\textrm{m/s}`]
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
+    - his acceleration: [_]{$A2} [`\textrm{m/s}^2`]
 
-$PAR
+b) During the same Olympics, Bolt also set the world record in the [`200 \, \textrm{m}`] dash with a time of [`19.30 \, \textrm{s}`]. Using the same assumptions as for the [`100 \, \textrm{m}`] dash (that is, it took him [`3.00 \, \textrm{s}`] to reach maximum speed), what was his maximum speed for this race?
 
-\{ans_rule(40)\} \(\textrm{m/s}^2\)
+    [_]{$A3} [`\textrm{m/s}`]
 
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$A1"));
-ANS(num_cmp("$A2"));
-
-BEGIN_TEXT
-b) During the same Olympics, Bolt also set the world record in the \(200 \, \(\textrm{m}\) dash with a time of \(19.30 \, \(\textrm{s}\). Using the same assumptions as for the \(100 \, \(\textrm{m}\) dash (that is, it took him \(3.00 \, \(\textrm{s}\) to reach maximum speed), what was his maximum speed for this race?
-$PAR
-
-\{ans_rule(40)\} \(\textrm{m/s}\)
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A3"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Divide the motion into its component parts (i.e, when he is accelerating, when he is moving with constant velocity, etc.).
-$PAR
-Use the components to find the unknowns.
-END_HINT
-Context()->normalStrings;
 
-ENDDOCUMENT()
+Use the components to find the unknowns.
+END_PGML_HINT
+
+BEGIN_PGML_SOLUTION
+a) First we will divide the race into two parts: the first 3 seconds where the acceration is positive and constant and the end of the race where the accerlation is 0.
+
+    Since the race was [`9.69\;\textrm{s}`] long, the second part of the race was [`9.69\;\textrm{s} - 3.00\;\textrm{s} = 6.69\;\textrm{s}`].  Let [`v`] be the constant speed he ran in the second part of the race.  The total distance of this part is [`6.69 v \; \textrm{s}`].
+
+    We can find the distance travelled for the first part of the race using the equation [```
+    d = \left(\frac{v_0 + v}{2}\right)t = \frac{v}{2} \cdot 3.00\;\textrm{s}
+    ```]
+
+    The total distance was [`100\;\textrm{m}`], so 
+    [```
+    6.69 v \; \textrm{m} + \frac{v}{2} \cdot 3.00\;\textrm{s} = 100\;\textrm{m}
+    ```] and solving for [`v`] results in 
+    [```
+    v  = \frac{100\;\textrm{m}}{6.69\;\textrm{s} + 3.00/2 \; \textrm{s}}
+    = [$A1] \;\textrm{m/s}
+    ```]
+
+    For the acceleration, we will use [`v^2 = v_0^2 + 2ad`] with [`v_0=0`] and solve for [`a`] or 
+    [```
+    a = \frac{v^2}{2d} = \frac{([$A1]\;\textrm{m/s})^2}{2\cdot ([$A1]\cdot 3.00/2 \; \textrm{m})} = [$A2]\;\textrm{m/s}^2
+    ```]
+
+b) Using the equation derived above, his maximum speed in the [`200\;\textrm{m}`] dash is 
+    [```
+    v  = \frac{200\;\textrm{m}}{16.30\;\textrm{s} + 3.00/2 \; \textrm{s}}
+    = [$A3] \;\textrm{m/s}
+    ```]
+
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

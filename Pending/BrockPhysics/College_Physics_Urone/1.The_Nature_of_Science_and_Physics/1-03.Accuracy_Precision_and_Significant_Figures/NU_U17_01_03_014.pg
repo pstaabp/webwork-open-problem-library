@@ -16,72 +16,71 @@
 ## Problem('014')
 ## KEYWORDS('units', 'conversion', 'uncertainty')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
-
-$distance = random(41.5,42.5,0.1);
-$hours = 2;
-$mins = random(15,45,1);
-$secs = random(1,59,1);
-$uncertainty_d = random(20,25,1);
+$distance      = random(41.5, 42.5, 0.1);
+$hours         = 2;
+$mins          = random(15, 45);
+$secs          = random(1,  59);
+$uncertainty_d = random(20, 25);
 $uncertainty_t = 1;
 
-$time = $hours*3600+$mins*60+$secs;
+$time = $hours * 3600 + $mins * 60 + $secs;
 
-$E = ($uncertainty_d/($distance*1000))*100;
-$F = ($uncertainty_t/$time)*100;
-$G = ($distance*1000/$time);
-$H = (($E/100)+($F/100))*$G;
+$E = Compute(($uncertainty_d / ($distance * 1000)) * 100);
+$F = Compute(($uncertainty_t / $time) * 100);
+$G = Compute(($distance * 1000 / $time));
+$H = Compute((($E / 100) + ($F / 100)) * $G);
 
-BEGIN_TEXT
-$PAR
-A marathon runner completes a \($distance \textrm{-km}\) course in \($hours \, \textrm{h}\), \($mins \, \textrm{min}\), and \($secs \, \textrm{s}\). There is an uncertainty of \($uncertainty_d \, \textrm{m}\) in the distance traveled and an uncertainty of \(1 \, \textrm{s}\) in the elapsed time.
+BEGIN_PGML
 
-$PAR
+A marathon runner completes a [`[$distance] \textrm{-km}`] course in [`[$hours] \, \textrm{h}`], [`[$mins] \, \textrm{min}`], and [`[$secs] \, \textrm{s}`]. There is an uncertainty of [`[$uncertainty_d] \, \textrm{m}`] in the distance traveled and an uncertainty of [`1 \, \textrm{s}`] in the elapsed time.
+
 a) Calculate the percent uncertainty in the distance.
 
-$PAR
-\{ans_rule(40)\} \(\textrm{%}\)
+    [_]{$E} [`\textrm{%}`]
 
-$PAR
 b) Calculate the uncertainty in the elapsed time.
 
-$PAR
-\{ans_rule(40)\} \( \textrm{%}\)
+    [_]{$F} [` \textrm{%}`]
 
-$PAR
-c) What is the average speed in \(\textrm{m/s}\)?
+c) What is the average speed in [`\textrm{m/s}`]?
 
-$PAR
-\{ans_rule(40)\} \( \textrm{m/s}\)
+    [_]{$G} [` \textrm{m/s}`]
 
-$PAR
-d) What is the uncertainty in the average speed in \(\textrm{m/s}\)?
+d) What is the uncertainty in the average speed in [`\textrm{m/s}`]?
 
-$PAR
-\{ans_rule(40)\} \(\textrm{m/s}\)
+    [_]{$H} [`\textrm{m/s}`]
 
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$E"));
+BEGIN_PGML_SOLUTION
+Below we will need the total time in seconds,  recall that this is 
+[```
+t = [$hours]\cdot 60 \cdot 60 + [$mins]\cdot 60 + [$secs] = [$time] \; \textrm{s}
+```]
 
-ANS(num_cmp("$F"));
+It's also helpful to have the distance in meters or [```
+d = 1000\cdot42.2 = [$distance*1000] m
+```]
 
-ANS(num_cmp("$G"));
+a) The percent uncertainty in distance is 
+[```\frac{\Delta d}{d} = \frac{[$uncertainty_d]\;\textrm{m}}{[$distance*1000]\;\textrm{m}} \cdot 100% = [$E]% ```]
 
-ANS(num_cmp("$H"));
+b) The percent uncertainty in time is 
+[```\frac{\Delta t}{t} = \frac{[$uncertainty_t]\;\textrm{s}}{[$time]\;\textrm{s}} \cdot 100% = [$F]% ```]
 
-ENDDOCUMENT()
+c) Average speed is 
+[```
+\frac{[$distance*1000]\;\textrm{m}}{[$time]\;\textrm{s}} = [$G] \frac{\;\textrm{m}}{\;\textrm{s}}
+```]
+
+d) The uncertainity in speed is 
+[```
+\left(\frac{\Delta d}{d} + \frac{\Delta t}{t}\right) v  = 
+(\frac{[$E]}{100}+\frac{[$F]}{100}) \cdot ([$G]) = [$H] \frac{\textrm{m}}{\textrm{s}} 
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

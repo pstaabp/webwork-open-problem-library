@@ -17,45 +17,42 @@
 ## KEYWORDS('gravity', 'velocity', 'acceleration', 'displacement')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
-
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
-
-$b = random(7.25,7.75,0.01);
-$h = random(1.7,2.3,0.1);
-$t = random(0.97,1.3,0.01);
-$v = ($h+4.9*($t)**2)/($t);
-$A1 = sqrt(($v)**2+19.6*$b);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-A ball is thrown straight up. It passes a \($h \, \(\textrm{m}\) high window \($b \, \(\textrm{m}\) off the ground on its path up and takes \($t \, \(\textrm{s}\) to traverse the window. What was the ball's initial velocity?
+$b  = random(7.25, 7.75, 0.01);
+$h  = random(1.7,  2.3,  0.1);
+$t  = random(0.97, 1.3,  0.01);
+$v  = Compute(($h + 9.8 * ($t)**2/2) / $t);
+$A1 = Compute(sqrt($v**2 + 2*9.8 * $b));
 
-$PAR
+BEGIN_PGML
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
+A ball is thrown straight up. It passes a [`[$h] \, \textrm{m}`] high window  that has the bottom of the window [`[$b] \, \textrm{m}`] off the ground on its path up and takes [`[$t] \, \textrm{s}`] to traverse the window. What was the ball's initial velocity?
 
-$PAR
-END_TEXT
+    [_]{$A1} [`\textrm{m/s}`]
 
-ANS(num_cmp("$A1"));
+END_PGML
 
-BEGIN_HINT
+BEGIN_PGML_HINT
 Recall the fundamental kinematics equations. Consider the given information to find which of these equations will be helpful in solving the problem.
-END_HINT
+END_PGML_HINT
 
-Context()->normalStrings;
+BEGIN_PGML_SOLUTION
+This has two steps.  We seek the velocity at the bottom of the window with the position equation [`y =y_0 + v_0t -\frac{1}{2} gt^2`] and with the reference at the bottom of the window, we have [`y_0=0`], [`y=[$d]\;\textrm{m}`] and [`t=[$t]\;\textrm{s}`] or
+[``` 
+[$h]\;\textrm{m} = 0 + v_0 ([$t]\;\textrm{s}) - \frac{1}{2}(9.8\;\textrm{m/s}^2)([$t]\;\textrm{s})^2 
+```]
+and solve for [`v_0`] or 
+[```
+v_0 = \frac{[$h]\;\textrm{m}+\frac{1}{2}(9.8\;\textrm{m/s}^2)([$t]\;\textrm{s})^2}{[$t]\;\textrm{s}}= [$v]\;\textrm{m/s}
+```]
 
-ENDDOCUMENT()
+
+For the next step, we use the kinematic equation [`v^2 = v_0^2 +2ad`], where [`a=-g=-9.8\;\textrm{m/s}^2`] and [`d`] is the height of the window.  
+[```
+v_0 = \sqrt{v^2+2gd} = \sqrt{([$v]\;\textrm{m/s})^2+2(9.8\;\textrm{m/s})([$b]\;\textrm{m})}= [$A1]\;\textrm{m/s}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

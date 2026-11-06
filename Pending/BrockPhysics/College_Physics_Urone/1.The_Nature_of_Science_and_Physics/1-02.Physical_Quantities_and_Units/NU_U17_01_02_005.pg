@@ -16,42 +16,33 @@
 ## Problem('005')
 ## KEYWORDS('units', 'conversion')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$length = random(110,120);
+$width = random(80,90);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$L = Compute($length*3.281);
+$W = Compute($width*3.281);
 
-$length = random(110,120,1);
-$width = random(80,90,1);
+BEGIN_PGML
 
-$E = $length*3.281;
-$F = $width*3.281;
+Soccer fields vary in size. A large soccer field is [`[$length] \, \textrm{m}`] long and [`[$width] \, \textrm{m}`] wide. What are its dimensions in [` \textrm{feet}`]? (Assume that [`1 \, \textrm{meter}`] equals [`3.281\, \textrm{feet}`].)
 
-BEGIN_TEXT 
-$PAR
-Soccer fields vary in size. A large soccer field is \($length \, \textrm{m}\) long and \($width \, \textrm{m}\) wide. What are its dimensions in \( \textrm{feet}\)? (Assume that \(1 \, \textrm{meter}\) equals \(3.281\, \textrm{feet}\).)
+    Length = [_]{$L} [` \textrm{feet}`]
+    
+    Width = [_]{$W} [` \textrm{feet}`]
 
-$PAR
-Length = \{ans_rule(15)\} \( \textrm{feet}\)
+END_PGML
 
-$PAR
-Width = \{ans_rule(15)\} \( \textrm{feet}\)
-
-END_TEXT
-
-ANS(num_cmp("$E"));
-
-ANS(num_cmp("$F"));
-
+BEGIN_PGML_SOLUTION
+[```
+\begin{aligned}
+[$length]\;\textrm{m} \cdot 
+\frac{3.281\;\textrm{ft}}{1\;\textrm{m}} & = [$L] \textrm{ft} \\
+[$width]\;\textrm{m} \cdot 
+\frac{3.281\;\textrm{ft}}{1\;\textrm{m}} & = [$W] \textrm{ft} \\
+\end{aligned}
+```]
+END_PGML_SOLUTION
 ENDDOCUMENT()

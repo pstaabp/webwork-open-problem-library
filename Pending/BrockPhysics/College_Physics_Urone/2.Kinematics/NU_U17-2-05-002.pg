@@ -17,45 +17,33 @@
 ## KEYWORDS('acceleration')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "BrockPhysicsMacros.pl",
-                "answerHints.pl"
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$time         = random(1.5, 2,   0.01);
+$deceleration = random(2,   2.5, 0.01);
 
-$time = random(1.5,2,0.01);
-$deceleration = random(2,2.5,0.01);
+$A1 = Compute($time * $deceleration * 10);
 
-$A1 = ($time)*($deceleration)*(10);
+BEGIN_PGML
+A well-thrown ball is caught in a well-padded mitt. If the acceleration of the ball has magnitude [`[$deceleration]\times 10^{4} \, \textrm{m/s}^2`], and [`[$time] \, \textrm{ms}`] elapses from the time the ball first touches the mitt until it stops, what was the initial speed of the ball?
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-A well-thrown ball is caught in a well-padded mitt. If the acceleration of the ball has magnitude \($deceleration\times 10^{4} \, \textrm{m/s}^2\), and \($time \, \textrm{ms}\) elapses from the time the ball first touches the mitt until it stops, what was the initial speed of the ball?
+    [_]{$A1} [`\textrm{m/s}`]
 
-$PAR
+END_PGML
 
-\{ans_rule(40)\} \(\textrm{m/s}\) 
-
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-BEGIN_HINT
+BEGIN_PGML_HINT
 Remember that acceleration does not always mean an increase in speed.
-$PAR
-The ball starts with a velocity and accelerates negatively until it comes to a rest.
-END_HINT
 
-Context()->normalStrings;
-ENDDOCUMENT()
+The ball starts with a velocity and accelerates negatively until it comes to a rest.
+END_PGML_HINT
+
+BEGIN_PGML_SOLUTION
+Recall that for constant acceleration, [`v = at`], so
+[```
+v_0 = [$deceleration]\times 10^4 \; \textrm{m/s}^2 \cdot [$time] \; \textrm{ms} \cdot
+\frac{1\;\textrm{s}}{1000\;\textrm{ms}} = [$A1]\;\textrm{m/s}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

@@ -17,42 +17,30 @@
 ## KEYWORDS('acceleration','velocity','time')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$a = Compute(2.5);
 
-$a = 3.2;
+BEGIN_PGML
+>>[!A piecewise linear graph starting at (0,160) to (10,210) to (20, 230) to (30, 240) to (30,245) to (40,246) to (50, 247) to (60,248) to(70,249)!]{'NU_U17-2-08-003.png'}{400}<<
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-\{ image( "NU_U17-2-08-003.png", width=>368, height=>215,  
-tex_size=>700, extra_html_tags=>'alt="Figure 1"' ) \}
-$PAR
+By taking the slope of the curve in the above figure, find the acceleration at [` t=10\,\textrm{s}`]. Give your answer to 2 significant figures.
 
-By taking the slope of the curve in the above figure, find the acceleration at \( t=10\,\textrm{s}\). Give your answer to 2 significant figures.
-$PAR
+[_]{$a->cmp(tolType=>'absolute', tolerance => 0.5)}[`\;\textrm{m/s}`]
 
-\{ans_rule(40)\} m/s
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$a"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Should a line of best fit or a tangent line be used in this scenario?
-END_HINT
-Context()->normalStrings;
+END_PGML_HINT
 
+BEGIN_PGML_SOLUTION
+We should take a tangent line, but we'll assume it is similar to the average acceleration between [`0\;\textrm{s}`] and [`20\;\textrm{s}`] or 
+[```
+a = \frac{210\;\textrm{m/s}-160\;\textrm{ms}}{20\;\textrm{s}-0\;\textrm{s}}
+= [$a]\;\textrm{m/s}^2
+```]
+END_PGML_SOLUTION
 
-ENDDOCUMENT()
+ENDDOCUMENT();

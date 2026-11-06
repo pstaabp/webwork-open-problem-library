@@ -17,53 +17,43 @@
 ## KEYWORDS('velocity', 'motion')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
-
-TEXT(beginproblem());
-
-$showPartialCorrectAnswers = 1;
-$showHint =3;
-
-$a = 3.5;
-$b = -3.0;
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-\{ image( "NU_U17-2-08-006.png", width=>329, height=>213,  
-tex_size=>700, extra_html_tags=>'alt="Figure 1"' ) \}
-$PAR
+$a = Compute(4);
+$b = Compute(-3.0);
 
-a) Take the slope of the curve in the above figure to find the jogger's velocity at \( t = 2.5\,\textrm{s}\).
-$PAR
+BEGIN_PGML
+The plot below is the position of a jogger over time. 
 
-\{ans_rule(40)\} m
-$PAR
-END_TEXT
+>>[!A curve that roughly runs from (0,3) to (70,18)!]{'NU_U17-2-08-006.png'}{400}<<
 
-ANS(num_cmp("$a"));
+a) Take the slope of the curve in the above figure to find the jogger's velocity at [` t = 2.5\,\textrm{s}`].
 
-BEGIN_TEXT
-b) Repeat at \( 7.5 \,\textrm{s}\).
-$PAR
+    [_]{$a->cmp(tolType=>'absolute', tolerance => 0.5)} [`\;\textrm{m/s}`]
 
-\{ans_rule(40)\} m
-$PAR
-END_TEXT
+b) Repeat at [` 7.5 \,\textrm{s}`].
 
-ANS(num_cmp("$b"));
+    [_]{$b->cmp(tolType=>'absolute', tolerance => 0.5)} [`\;\textrm{m/s}`]
 
-BEGIN_HINT
+END_PGML
+
+BEGIN_PGML_HINT
 Is a line of best fit or tangent line more appropriate in this scenario?
-END_HINT
-Context()->normalStrings;
+END_PGML_HINT
 
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+a) In this case,  the tangent should be at [`t=2.5\;\textrm{s}`] and it looks like the line between [`(2.5,10)`] and [`(0,0)`]. 
+
+    [```
+        v = \frac{10-0}{2.5-0} = 4\;\textrm{m/s}
+    ```]
+
+b) In this case,  the tangent should be at [`t=7.5\;\textrm{s}`] and it looks like the line between [`(5,17)`] and [`(7.5,10)`]. 
+
+    [```
+        v = \frac{10-17}{7.5-5} = -2.8\;\textrm{m/s}
+    ```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

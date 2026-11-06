@@ -17,83 +17,65 @@
 ## KEYWORDS('speed', 'velocity', 'displacement')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "answerHints.pl",
-                "BrockPhysicsMacros.pl"
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$odometer = random(10, 15, 0.1);
+$time     = random(15, 20, 0.1);
+$distance = random(8,  12, 0.1);
+$angle    = random(20, 30, 0.1);
 
-$odometer = random(10,15,0.1);
-$time = random(15,20,0.1);
-$distance = random(8,12,0.1);
-$angle = random(20,30,0.1);
+$A1 = Compute(60*$odometer/$time);
+$A2 = Compute($distance * 60 / $time);
+$A3 = Compute(2 * $odometer / 7.5);
+$A4 = Compute(0);
 
-$A1 = ($odometer)*(60)/($time);
-$A2 = ($distance)*(60)/($time);
-$A3 = (2)*($odometer)/(7.5);
-$A4 = 0;
+BEGIN_PGML
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-
-A student drove to the university from her home and noted that the odometer reading of her car increased by \($odometer \, \textrm{km}\). The trip took \($time \, \textrm{min}\).
-
-$PAR
+A student drove to the university from her home and noted that the odometer reading of her car increased by [`[$odometer] \, \textrm{km}`]. The trip took [`[$time] \, \textrm{min}`].
 
 a) What was her average speed?
-$PAR
 
-\{ans_rule(40)\} \(\textrm{km/h}\)
+    [_]{$A1} [`\textrm{km/h}`]
 
-$PAR
-END_TEXT
+b) If the straight-line distance from her home to the university is [`[$distance] \, \textrm{km}`] in a direction [`[$angle]^\circ`] south of east, what was her average velocity in this direction? 
 
-ANS(num_cmp("$A1"));
+    [_]{$A2} [`\textrm{km/h}`]
 
-BEGIN_TEXT
-b) If the straight-line distance from her home to the university is \($distance \, \textrm{km}\) in a direction \($angle^\circ\) south of east, what was her average velocity in this direction? 
-$PAR
+c) If she arrived home by the same path [`7`] [`\textrm{h}`] [`30`] [`\textrm{min}`] after she left, what were her average speed and velocity for the entire trip?
 
-\{ans_rule(40)\} \(\textrm{km/h}\)
+    Average Speed = [_]{$A3} [`\textrm{km/h}`] 
 
-$PAR
-END_TEXT
+    Average Velocity = [_]{$A4} [`\textrm{km/h}`] 
 
-ANS(num_cmp("$A2"));
+END_PGML
 
-BEGIN_TEXT
-c) If she arrived home by the same path \(7\) \(\textrm{h}\) \(30\) \(\textrm{min}\) after she left, what were her average speed and velocity for the entire trip?
-
-$PAR
-
-Average Speed = \{ans_rule(20)\} \(\textrm{km/h}\) 
-$PAR
-Average Velocity = \{ans_rule(20)\} \(\textrm{km/h}\) 
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A3"));
-ANS(num_cmp("$A4"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 a) Don't forget to convert the time to hours.
-$PAR
+
 b) Because the velocity you are finding is in the same direction as her displacement, the angle given is not needed for your calculation.
-$PAR
-c)This is just like the parts a and b, but with a new total time of \(7 \, \(\textrm{h}\) \(30\ \, \(\textrm{min}\).
-END_HINT
 
-Context()->normalStrings;
+c)This is just like the parts a and b, but with a new total time of [`7 \, [`\textrm{h}\;\;30\ \, [`\textrm{min}`].
+END_PGML_HINT
 
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+a) The average speed along the path is
+    [```
+    v = \frac{d}{t} = \frac{[$odometer]\;\textrm{km}}{[$time]\;\textrm{min}} \cdot
+    \frac{60\;\textrm{min}}{1\;\textrm{h}} = [$A1]\;\textrm{km/h}
+    ```]
+b) For this, do the same, but use the straight-line distance:
+    [```
+    v = \frac{d}{t} = \frac{[$distance]\;\textrm{km}}{[$time]\;\textrm{min}} \cdot
+    \frac{60\;\textrm{min}}{1\;\textrm{h}} = [$A2]\;\textrm{km/h}
+    ```]
+c) The average speed will be the total distance traveled over the [`7 \, \textrm{h}\;\;30\ \, \textrm{min}`].  First note that this is [`7.5 \;\textrm{h}`]. Also, the total distance traveled is twice [`[$odometer]\;\textrm{km}`].
+    [```
+    v = \frac{d}{t} = \frac{2([$odometer])\;\textrm{km}}{7.5\;\textrm{h}} = [$A3]\;\textrm{km/h}
+    ```]
+
+    and the average velocity is [`0\;\textrm{km/h}`] because the student's displacement was 0. 
+
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

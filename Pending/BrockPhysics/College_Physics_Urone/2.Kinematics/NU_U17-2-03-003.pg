@@ -17,46 +17,33 @@
 ## KEYWORDS('velocity', 'speed')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-                "answerHints.pl",
-                "BrockPhysicsMacros.pl"
-    
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$rate     = 3;
+$distance = random(400, 600, 1);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$A1 = Compute($distance* 10**5/$rate);
 
-$rate = 3;
-$distance = random(400,600,1);
+BEGIN_PGML
+The North American and European continents are moving apart at a rate of about [`[$rate]`] [`\textrm{cm/year}`]. At this rate how long will it take them to drift [`[$distance]\, \textrm{km}`] farther apart than they are at present?
 
-$A1 = ($distance)*(1000)*(100)/($rate);
+    [_]{$A1} [`\textrm{years}`]
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-The North American and European continents are moving apart at a rate of about \($rate\) \(\textrm{cm/year}\). At this rate how long will it take them to drift \($distance\, \textrm{km}\) farther apart than they are at present?
+END_PGML
 
-$PAR
-
-\{ans_rule(40)\} \(\textrm{years}\)
-$PAR
-END_TEXT
-
-ANS(num_cmp("$A1"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Remember to convert to the same units of distance.
-$PAR
-You are given the distance in \(\textrm{cm/year}\).
-END_HINT
 
-Context()->normalStrings;
+You are given the distance in [`\textrm{cm/year}`].
+END_PGML_HINT
 
-ENDDOCUMENT()
+BEGIN_PGML_SOLUTION
+[```
+[$distance]\;\textrm{km} \cdot
+\frac{1000\;\textrm{m}}{1\;\textrm{km}} \cdot
+\frac{100\;\textrm{cm}}{1\;\textrm{m}} \cdot 
+\frac{1\;\textrm{yr}}{[$rate]\;\textrm{cm}} = [$A1]\;\textrm{years}
+```]
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

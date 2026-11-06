@@ -16,36 +16,27 @@
 ## Problem('001')
 ## KEYWORDS('units', 'conversion')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$mass    = random(60, 70);
+$percent = random(2,  5);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$E = Compute(($percent / 100) * $mass);
 
-$mass = random(60,70,1);
-$percent = random(2,5,1);
+BEGIN_PGML
 
-$E = ($percent/100)*$mass;
+Suppose that your bathroom scale reads your mass as [`[$mass] \, \textrm{kg}`] with a [`[$percent] \, \textrm{%}`] uncertainty. What is the uncertainty in your mass (in [` \textrm{kilograms}`])?
 
-BEGIN_TEXT 
-$PAR
-Suppose that your bathroom scale reads your mass as \($mass \, \textrm{kg}\) with a \($percent \, \textrm{%}\) uncertainty. What is the uncertainty in your mass (in \( \textrm{kilograms}\))?
+[_]{$E}  [` \textrm{kg}`]
 
-$PAR
-\{ans_rule(40)\}  \( \textrm{kg}\)
+END_PGML
 
-END_TEXT
+BEGIN_PGML_SOLUTION
+The uncertainty in percent is 
+[```
+\frac{[$percent]}{100}\cdot [$mass] = [$E]
+```]
+END_PGML_SOLUTION
 
-ANS(num_cmp("$E"));
-
-ENDDOCUMENT()
+ENDDOCUMENT();

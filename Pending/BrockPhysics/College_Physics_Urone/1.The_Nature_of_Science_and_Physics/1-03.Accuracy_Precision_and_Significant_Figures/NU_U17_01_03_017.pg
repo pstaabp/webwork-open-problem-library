@@ -16,44 +16,38 @@
 ## Problem('017')
 ## KEYWORDS('units', 'conversion', 'uncertainty')
 
-
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                     "MathObjects.pl",
-	             "PGauxiliaryFunctions.pl",
-	             "PGchoicemacros.pl",
-	             "PGanswermacros.pl",
-                     "PG_CAPAmacros.pl",
-                     "BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$length_1      = random(3.9,   4,     0.01);
+$length_2      = random(3,     3.1,   0.01);
+$uncertainty_1 = random(0.004, 0.006, 0.001);
+$uncertainty_2 = random(0.004, 0.006, 0.001);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+$E = Compute($length_1 * $length_2);
+$F =
+    Compute((($uncertainty_1 / $length_1) + ($uncertainty_2 / $length_2)) * $E);
 
-$length_1 = random(3.9,4,0.01);
-$length_2 = random(3,3.1,0.01);
-$uncertainty_1 = random(0.004,0.006,0.001);
-$uncertainty_2 = random(0.004,0.006,0.001);
+BEGIN_PGML
 
-$E = $length_1*$length_2;
-$F = (($uncertainty_1/$length_1)+($uncertainty_2/$length_2))*$E;
+The length and width of a rectangular room are measured to be [`3.955 \pm 0.005\, \textrm{m}`] and [`3.050 \pm 0.005\, \textrm{m}`] . Calculate the area of the room and its uncertainty in square meters.
 
-BEGIN_TEXT
-$PAR
-The length and width of a rectangular room are measured to be \(3.955 \pm 0.005\, \textrm{m}\) and \(3.050 \pm 0.005\, \textrm{m}\) . Calculate the area of the room and its uncertainty in square meters.
+a) Area = [_]{$E} [`\textrm{m}^2`]
 
-$PAR
-Area = \{ans_rule(40)\} \(\textrm{m}^2\)
+b) Uncertainty = [`\pm`][_]{$F} [` \textrm{m}^2`]
 
-$PAR
-Uncertainty = \(\pm\)\{ans_rule(40)\} \( \textrm{m}^2\)
+END_PGML
 
-END_TEXT
+BEGIN_PGML_SOLUTION
+a) The area is
+    [```
+    A = L \cdot W = [$length_1] \cdot [$length_2] = [$E]
+    ```]
 
-ANS(num_cmp("$E"));
+b) This is 
+[```
+\left(\frac{[$uncertainty_1]}{[$length_1]} + \frac{[$uncertainty_2]}{[$length_2]} \right) [$E]\; \textrm{cm}^3 = [$F]\; \textrm{cm}^3
+```]
+END_PGML_SOLUTION
 
-ANS(num_cmp("$F"));
-
-ENDDOCUMENT()
+ENDDOCUMENT();

@@ -17,42 +17,29 @@
 ## KEYWORDS('velocity', 'motion', 'uniform')
 
 DOCUMENT();
-loadMacros( "PGbasicmacros.pl",
-                "MathObjects.pl",
-	        "PGauxiliaryFunctions.pl",
-	        "PGchoicemacros.pl",
-	        "PGanswermacros.pl",
-                "PG_CAPAmacros.pl",
-    		"BrockPhysicsMacros.pl"
-);
+loadMacros('PGstandard.pl', 'PGML.pl', 'PGcourse.pl');
 
-TEXT(beginproblem());
+$v = Compute(0.24);
 
-$showPartialCorrectAnswers = 1;
-$showHint =3;
+BEGIN_PGML
 
-$v = 0.238;
+>>[!A curve that roughly runs from (0,3) to (70,19)!]{'NU_U17-2-08-002.png'}{400}<<
 
-BEGIN_TEXT
-<strong>If you don't solve this problem correctly in $showHint tries, you can get a hint.</strong>
-$PAR
-\{ image( "NU_U17-2-08-002.png", width=>552, height=>322.5,  
-tex_size=>700, extra_html_tags=>'alt="Figure 1"' ) \}
-$PAR
+Using approximate values, calculate the slope of the curve in the above figure to find the velocity at [` t=30.0 \,\textrm{s}`]. Assume all values are known to 3 significant figures.
 
-Using approximate values, calculate the slope of the curve in the above figure to find the velocity at \( t=30.0 \,\textrm{s}\). Assume all values are known to 3 significant figures.
-$PAR
+[_]{$v->cmp(tolType => 'absolute', tolerance => 0.02)} [`\textrm{m/s}`]
 
-\{ans_rule(40)\} \(\textrm{m/s}\)
-$PAR
-END_TEXT
+END_PGML
 
-ANS(num_cmp("$v"));
-
-BEGIN_HINT
+BEGIN_PGML_HINT
 Use a line of best fit to approximate the slope.
-END_HINT
-Context()->normalStrings;
+END_PGML_HINT
 
+BEGIN_PGML_SOLUTION
+If you use the end points of the curve, the slope is 
+[```
+\frac{19-3}{70-0} = [@ Round((19-3)/70,4) @]
+```]
+END_PGML_SOLUTION
 
-ENDDOCUMENT()
+ENDDOCUMENT();
